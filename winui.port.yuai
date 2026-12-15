@@ -1,0 +1,1420 @@
+// WinUI 3 (`Microsoft.UI.Xaml.Controls`) universal direct-binding target manifest
+// and portable `module std` adapter for Yuai.
+
+port winui {
+  form: desktop
+  capabilities: [hover, pointer, rich_layout, mica, acrylic, native_tooltips, keybindings, fluent]
+  protocols: [a11y, tooltip, focus, shortcuts]
+
+  // FrameworkElement / UIElement / Control base properties
+  global property name: String = null
+  global property tag: String = null
+  global property is-enabled: Bool = true
+  global property visibility: String = "visible"
+  global property is-tab-stop: Bool = null
+  global property tab-index: Int = null
+
+  // UIElement routed input & focus events
+  global event tapped()
+  global event double-tapped()
+  global event right-tapped()
+  global event got-focus()
+  global event lost-focus()
+  global event key-down(key: String)
+  global event key-up(key: String)
+  global event pointer-entered()
+  global event pointer-exited()
+
+  // Typed WinUI 3 / Fluent Design style value schemas
+  style_type Length = dimension(px, %)
+  style_type Px = dimension(px)
+  style_type Backdrop = mica | mica-alt | acrylic | none
+  style_type HorizontalAlign = left | center | right | stretch
+  style_type VerticalAlign = top | center | bottom | stretch
+  style_type VisibilityMode = visible | collapsed | hidden
+  style_type OverflowMode = visible | hidden | scroll | auto
+  style_type FontWeight = thin | extra-light | light | semi-light | normal | medium | semibold | bold | extra-bold | black | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900
+  style_type TextAlign = left | center | right | justify | start | end
+  style_type Stretch = none | fill | uniform | uniform-to-fill
+  style_type Cursor = arrow | hand | ibeam | wait | crosshair | size-nwse | size-nesw | size-we | size-ns | size-all | no | help | default | pointer | text
+
+  // Composable WinUI 3 style groups mirroring FrameworkElement / Panel / Control / TextBlock
+  style_group framework_element {
+    width: Length;
+    height: Length;
+    min-width: Length;
+    min-height: Length;
+    max-width: Length;
+    max-height: Length;
+    margin: Length;
+    margin-top: Length;
+    margin-right: Length;
+    margin-bottom: Length;
+    margin-left: Length;
+    horizontal-alignment: HorizontalAlign;
+    vertical-alignment: VerticalAlign;
+    display: flex | block | grid | none;
+    visibility: VisibilityMode;
+    opacity: number(0..1);
+    z-index: number;
+    transform: any;
+    scale: number(0..);
+    rotation: number(-360..360);
+    transition: any;
+    cursor: Cursor;
+  }
+
+  style_group surface {
+    background: color;
+    border: any;
+    border-width: Length;
+    border-color: color;
+    corner-radius: Length;
+    border-radius: Length;
+    backdrop: Backdrop;
+    material: mica | mica-alt | acrylic | smoke | none;
+    backdrop-blur: Px;
+    shadow-elevation: Px;
+    elevation: number(0..128);
+    box-shadow: any;
+  }
+
+  style_group padding {
+    padding: Length;
+    padding-top: Length;
+    padding-right: Length;
+    padding-bottom: Length;
+    padding-left: Length;
+  }
+
+  style_group layout {
+    gap: Length;
+    row-gap: Length;
+    column-gap: Length;
+    flex-direction: row | column | row-reverse | column-reverse;
+    flex-wrap: nowrap | wrap | wrap-reverse;
+    flex-grow: number(0..);
+    flex-shrink: number(0..);
+    flex-basis: Length;
+    align-items: start | center | end | stretch | baseline;
+    align-self: auto | start | center | end | stretch | baseline;
+    justify-content: start | center | end | space-between | space-around | space-evenly;
+    overflow: OverflowMode;
+    overflow-x: OverflowMode;
+    overflow-y: OverflowMode;
+  }
+
+  style_group control {
+    color: color;
+    font-family: string;
+    font-size: Length;
+    font-weight: FontWeight;
+    font-style: normal | oblique | italic;
+    focus-visual: visible | none | high-visibility | reveal;
+  }
+
+  style_group typography {
+    color: color;
+    font-family: string;
+    font-size: Length;
+    font-weight: FontWeight;
+    font-style: normal | oblique | italic;
+    line-height: Length;
+    letter-spacing: Length;
+    text-align: TextAlign;
+    text-decoration: none | underline | line-through;
+    text-overflow: clip | ellipsis | word-ellipsis;
+    white-space: normal | nowrap | pre-wrap;
+    max-lines: number(0..);
+  }
+
+  style_group icon {
+    color: color;
+    font-size: Length;
+  }
+
+  // =========================================================================
+  // Layout & Container Controls (`Microsoft.UI.Xaml.Controls`)
+  // =========================================================================
+
+  provides component Grid {
+    doc: "Flexible row-and-column layout panel supporting star, auto, and pixel sizing with row and column spacing."
+    styles: [framework_element, surface, padding, layout]
+    property rowSpacing: Float = 0.0
+    property columnSpacing: Float = 0.0
+    property rowDefinitions: String = ""
+    property columnDefinitions: String = ""
+    slot default
+  }
+
+  provides component StackPanel {
+    doc: "Linear layout panel arranging child elements vertically or horizontally with uniform spacing."
+    styles: [framework_element, surface, padding, layout]
+    property orientation: String = "vertical"
+    property spacing: Float = 0.0
+    property areScrollSnapPointsRegular: Bool = false
+    slot default
+  }
+
+  provides component RelativePanel {
+    doc: "Constraint-based layout panel positioning child elements relative to sibling elements or panel edges."
+    styles: [framework_element, surface, padding, layout]
+    slot default
+  }
+
+  provides component Canvas {
+    doc: "Absolute coordinate positioning panel placing child elements at explicit left, top, and z-index offsets."
+    styles: [framework_element, surface]
+    slot default
+  }
+
+  provides component VariableSizedWrapGrid {
+    doc: "Grid layout panel whose tiles can span variable numbers of rows and columns and wrap automatically."
+    styles: [framework_element, surface, padding, layout]
+    property orientation: String = "vertical"
+    property itemWidth: Float = 100.0
+    property itemHeight: Float = 100.0
+    property maximumRowsOrColumns: Int = -1
+    property horizontalChildrenAlignment: String = "left"
+    property verticalChildrenAlignment: String = "top"
+    slot default
+  }
+
+  provides component Border {
+    doc: "Single-child decorator drawing a border, background, corner radius, padding, and Fluent surface material around its child."
+    styles: [framework_element, surface, padding]
+    slot default
+  }
+
+  provides component ScrollViewer {
+    doc: "Scrollable and zoomable viewport container with configurable horizontal and vertical scrollbar policies."
+    styles: [framework_element, surface, padding, layout]
+    property horizontalScrollMode: String = "disabled"
+    property verticalScrollMode: String = "auto"
+    property horizontalScrollBarVisibility: String = "disabled"
+    property verticalScrollBarVisibility: String = "auto"
+    property zoomMode: String = "disabled"
+    property minZoomFactor: Float = 0.1
+    property maxZoomFactor: Float = 10.0
+    event viewChanged(horizontalOffset: Float, verticalOffset: Float, zoomFactor: Float)
+    event viewChanging(horizontalOffset: Float, verticalOffset: Float, zoomFactor: Float)
+    slot default
+  }
+
+  provides component Viewbox {
+    doc: "Scaling container that stretches or fits its single child element to the available dimensions."
+    styles: [framework_element]
+    property stretch: String = "uniform"
+    property stretchDirection: String = "both"
+    slot default
+  }
+
+  provides component SplitView {
+    doc: "Two-part container with a collapsible pane and a primary content area."
+    styles: [framework_element, surface, padding, control]
+    property isPaneOpen: Bool = false
+    property displayMode: String = "overlay"
+    property panePlacement: String = "left"
+    property openPaneLength: Float = 320.0
+    property compactPaneLength: Float = 48.0
+    property lightDismissOverlayMode: String = "auto"
+    event paneOpening()
+    event paneOpened()
+    event paneClosing()
+    event paneClosed()
+    slot default
+    slot pane
+  }
+
+  provides component TwoPaneView {
+    doc: "Adaptive dual-pane layout container that adjusts pane arrangement based on window width and height."
+    styles: [framework_element, surface, padding, control]
+    property panePriority: String = "pane1"
+    property tallModeConfiguration: String = "topBottom"
+    property wideModeConfiguration: String = "leftRight"
+    property minWideModeWidth: Float = 641.0
+    property minTallModeHeight: Float = 641.0
+    event modeChanged(mode: String)
+    slot pane1
+    slot pane2
+  }
+
+  // =========================================================================
+  // Navigation & Window Chrome Controls
+  // =========================================================================
+
+  provides component NavigationView {
+    doc: "WinUI 3 Fluent navigation shell with collapsible pane, header, and content frame."
+    styles: [framework_element, surface, padding, control]
+    property paneTitle: String = ""
+    property paneOpen: Bool = true
+    property paneDisplayMode: String = "auto"
+    property selectedTag: String = ""
+    property isBackButtonVisible: String = "auto"
+    property isBackEnabled: Bool = false
+    property isSettingsVisible: Bool = true
+    property isPaneToggleButtonVisible: Bool = true
+    property openPaneLength: Float = 320.0
+    property compactPaneLength: Float = 48.0
+    event itemInvoked(tag: String)
+    event selectionChanged(tag: String)
+    event backRequested()
+    event paneOpening()
+    event paneClosing()
+    slot default
+    slot menuItems
+    slot footerMenuItems
+    slot header
+    slot paneHeader
+    slot paneFooter
+    slot paneCustomContent
+    slot autoSuggestBox
+  }
+
+  provides component NavigationViewItem {
+    doc: "Selectable navigation item inside a NavigationView pane or top bar with optional icon, InfoBadge, and nested child items."
+    styles: [framework_element, surface, padding, control]
+    property content: String = ""
+    property icon: String = ""
+    property selectsOnInvoked: Bool = true
+    property isExpanded: Bool = false
+    property hasUnrealizedChildren: Bool = false
+    event expanding()
+    event collapsed()
+    slot default
+    slot icon
+    slot infoBadge
+    slot menuItems
+  }
+
+  provides component NavigationViewItemHeader {
+    doc: "Section header label grouping related items inside a NavigationView menu."
+    styles: [framework_element, padding, control]
+    property content: String
+    slot default
+  }
+
+  provides component NavigationViewItemSeparator {
+    doc: "Visual divider line separating groups of items inside a NavigationView menu."
+    styles: [framework_element]
+    slot none
+  }
+
+  provides component TabView {
+    doc: "Fluent multi-document tab strip supporting adding, closing, and reordering tabs."
+    styles: [framework_element, surface, padding, control]
+    property selectedIndex: Int = 0
+    property addTabVisible: Bool = true
+    property tabWidthMode: String = "equal"
+    property closeButtonOverlayMode: String = "auto"
+    property canDragTabs: Bool = false
+    property canReorderTabs: Bool = true
+    property allowDropTabs: Bool = false
+    event select(index: Int)
+    event addTab()
+    event closeTab(index: Int)
+    slot default
+    slot stripHeader
+    slot stripFooter
+  }
+
+  provides component TabViewItem {
+    doc: "Individual tab header and page content hosted inside a TabView."
+    styles: [framework_element, surface, padding, control]
+    property header: String
+    property icon: String = ""
+    property closable: Bool = true
+    property selected: Bool = false
+    event closeRequested()
+    slot default
+    slot icon
+    slot header
+  }
+
+  provides component Pivot {
+    doc: "Headered section switcher for quick navigation across related views."
+    styles: [framework_element, surface, padding, control]
+    property title: String = ""
+    property selectedIndex: Int = 0
+    property isLocked: Bool = false
+    event selectionChanged(index: Int)
+    slot default
+    slot leftHeader
+    slot rightHeader
+  }
+
+  provides component PivotItem {
+    doc: "Individual headered content section inside a Pivot control."
+    styles: [framework_element, surface, padding, control]
+    property header: String
+    slot default
+    slot header
+  }
+
+  provides component Expander {
+    doc: "Collapsible Fluent disclosure panel with an always-visible header and animated expandable content region."
+    styles: [framework_element, surface, padding, control]
+    property header: String = ""
+    property isExpanded: Bool = false
+    property expandDirection: String = "down"
+    event expanding()
+    event collapsed()
+    slot default
+    slot header
+  }
+
+  provides component BreadcrumbBar {
+    doc: "Horizontal path trail showing the user's hierarchy of folders or pages."
+    styles: [framework_element, padding, control]
+    property items: List(String) = []
+    event itemClicked(index: Int, item: String)
+    slot none
+  }
+
+  provides component TitleBar {
+    doc: "WinUI 3 custom window title bar with icon, title, subtitle, back button, and custom header, content, and footer slots."
+    styles: [framework_element, surface, padding, control]
+    property title: String = ""
+    property subtitle: String = ""
+    property isBackButtonVisible: Bool = false
+    property isBackButtonEnabled: Bool = true
+    property isPaneToggleButtonVisible: Bool = false
+    event backRequested()
+    event paneToggleRequested()
+    slot icon
+    slot leftHeader
+    slot content
+    slot rightFooter
+  }
+
+  provides component SelectorBar {
+    doc: "Lightweight Fluent horizontal view switcher for toggling between related views or filters."
+    styles: [framework_element, surface, padding, control]
+    property selectedIndex: Int = 0
+    event selectionChanged(index: Int)
+    slot default
+  }
+
+  provides component SelectorBarItem {
+    doc: "Selectable text-and-icon item hosted inside a SelectorBar."
+    styles: [framework_element, surface, padding, control]
+    property text: String = ""
+    property icon: String = ""
+    property selected: Bool = false
+    slot icon
+  }
+
+  provides component PipsPager {
+    doc: "Configurable dot-indicator pager for navigating paginated collections such as a FlipView."
+    styles: [framework_element, control]
+    property numberOfPages: Int = 1
+    property selectedPageIndex: Int = 0
+    property maxVisiblePips: Int = 5
+    property orientation: String = "horizontal"
+    property previousButtonVisibility: String = "collapsed"
+    property nextButtonVisibility: String = "collapsed"
+    property wrapMode: String = "none"
+    event selectedIndexChanged(index: Int, previousIndex: Int)
+    slot none
+  }
+
+  // =========================================================================
+  // Commands, Toolbars & Menus
+  // =========================================================================
+
+  provides component CommandBar {
+    doc: "Fluent top or bottom toolbar with primary commands and an expandable overflow menu."
+    styles: [framework_element, surface, padding, control]
+    property defaultLabelPosition: String = "right"
+    property isOpen: Bool = false
+    property isSticky: Bool = false
+    property closedDisplayMode: String = "compact"
+    property overflowButtonVisibility: String = "auto"
+    event opening()
+    event opened()
+    event closing()
+    event closed()
+    slot default
+    slot primaryCommands
+    slot secondaryCommands
+    slot content
+  }
+
+  provides component CommandBarFlyout {
+    doc: "Contextual floating command bar combining quick icon actions with a secondary overflow menu."
+    styles: [framework_element, surface, padding, control]
+    property open: Bool = false
+    property placement: String = "auto"
+    property alwaysExpanded: Bool = false
+    event opening()
+    event opened()
+    event closing()
+    event closed()
+    slot primaryCommands
+    slot secondaryCommands
+  }
+
+  provides component AppBarButton {
+    doc: "Fluent toolbar button with icon, label, keyboard accelerator text, and optional flyout."
+    styles: [framework_element, surface, padding, control]
+    property label: String = ""
+    property icon: String = ""
+    property labelPosition: String = "default"
+    property isCompact: Bool = false
+    property keyboardAcceleratorText: String = ""
+    event click()
+    slot icon
+    slot flyout
+  }
+
+  provides component AppBarToggleButton {
+    doc: "Checkable Fluent toolbar button supporting two-state or three-state toggle behavior."
+    styles: [framework_element, surface, padding, control]
+    property label: String = ""
+    property icon: String = ""
+    property checked: Bool = false
+    property isThreeState: Bool = false
+    property labelPosition: String = "default"
+    property isCompact: Bool = false
+    event checked()
+    event unchecked()
+    event indeterminate()
+    event click()
+    slot icon
+  }
+
+  provides component AppBarSeparator {
+    doc: "Visual separator dividing groups of buttons inside a CommandBar or CommandBarFlyout."
+    styles: [framework_element]
+    property isCompact: Bool = false
+    slot none
+  }
+
+  provides component MenuBar {
+    doc: "Classic desktop horizontal menu bar hosting top-level MenuBarItem dropdown menus."
+    styles: [framework_element, surface, padding, control]
+    slot default
+  }
+
+  provides component MenuBarItem {
+    doc: "Top-level menu heading inside a MenuBar that opens a dropdown of menu items."
+    styles: [framework_element, padding, control]
+    property title: String
+    slot default
+  }
+
+  provides component MenuFlyout {
+    doc: "Lightweight contextual dropdown or context menu of commands, toggles, and submenus."
+    styles: [framework_element, surface, padding, control]
+    property open: Bool = false
+    property placement: String = "auto"
+    event opening()
+    event opened()
+    event closing()
+    event closed()
+    slot default
+  }
+
+  provides component MenuFlyoutItem {
+    doc: "Clickable command item inside a MenuFlyout or MenuBarItem."
+    styles: [framework_element, padding, control]
+    property text: String
+    property icon: String = ""
+    property keyboardAcceleratorText: String = ""
+    event click()
+    slot icon
+  }
+
+  provides component MenuFlyoutSubItem {
+    doc: "Cascading submenu item inside a MenuFlyout or MenuBarItem."
+    styles: [framework_element, padding, control]
+    property text: String
+    property icon: String = ""
+    slot default
+    slot icon
+  }
+
+  provides component MenuFlyoutSeparator {
+    doc: "Horizontal divider separating groups of items in a MenuFlyout."
+    styles: [framework_element]
+    slot none
+  }
+
+  provides component ToggleMenuFlyoutItem {
+    doc: "Checkable menu item inside a MenuFlyout that toggles a boolean option."
+    styles: [framework_element, padding, control]
+    property text: String
+    property checked: Bool = false
+    property icon: String = ""
+    event change(checked: Bool)
+    event click()
+    slot icon
+  }
+
+  provides component RadioMenuFlyoutItem {
+    doc: "Mutually exclusive radio-group option inside a MenuFlyout."
+    styles: [framework_element, padding, control]
+    property text: String
+    property groupName: String = ""
+    property checked: Bool = false
+    property icon: String = ""
+    event change(checked: Bool)
+    event click()
+    slot icon
+  }
+
+  // =========================================================================
+  // Text, Media, Avatars & Icons
+  // =========================================================================
+
+  provides component TextBlock {
+    doc: "Lightweight read-only Fluent typography element supporting text wrapping, trimming, max lines, and selection."
+    styles: [framework_element, padding, typography]
+    property text: String = ""
+    property textWrapping: String = "wrap"
+    property textTrimming: String = "none"
+    property maxLines: Int = 0
+    property isTextSelectionEnabled: Bool = false
+    event selectionChanged()
+    slot default
+  }
+
+  provides component RichTextBlock {
+    doc: "Read-only rich typography display supporting inline formatting, selection, hyperlinks, and multi-column overflow."
+    styles: [framework_element, padding, typography]
+    property text: String = ""
+    property isTextSelectionEnabled: Bool = true
+    property maxLines: Int = 0
+    property textWrapping: String = "wrap"
+    property textTrimming: String = "none"
+    event selectionChanged()
+    slot default
+  }
+
+  provides component Image {
+    doc: "Displays bitmap or vector image assets with configurable stretch scaling."
+    styles: [framework_element, surface]
+    style stretch: Stretch;
+    property source: String
+    property stretch: String = "uniform"
+    event imageOpened()
+    event imageFailed(errorMessage: String)
+    slot none
+  }
+
+  provides component PersonPicture {
+    doc: "Circular Fluent user avatar displaying a profile photo, initials, or silhouette with an optional status badge."
+    styles: [framework_element, control]
+    property displayName: String = ""
+    property initials: String = ""
+    property profilePicture: String = ""
+    property preferSmallImage: Bool = false
+    property isGroup: Bool = false
+    property badgeNumber: Int = 0
+    property badgeGlyph: String = ""
+    property badgeText: String = ""
+    slot none
+  }
+
+  provides component FontIcon {
+    doc: "Icon rendered from a Unicode glyph in Segoe Fluent Icons or a specified font family."
+    styles: [framework_element, icon]
+    property glyph: String
+    property fontFamily: String = "Segoe Fluent Icons"
+    property fontSize: Float = 16.0
+    property mirroredWhenRightToLeft: Bool = false
+    slot none
+  }
+
+  provides component SymbolIcon {
+    doc: "Fluent UI glyph icon selected by built-in WinUI Symbol enumeration name."
+    styles: [framework_element, icon]
+    property symbol: String
+    slot none
+  }
+
+  provides component PathIcon {
+    doc: "Vector icon defined by XAML path geometry markup data."
+    styles: [framework_element, icon]
+    property data: String
+    slot none
+  }
+
+  provides component BitmapIcon {
+    doc: "Icon rendered from a bitmap URI, optionally tinted as a monochrome mask."
+    styles: [framework_element, icon]
+    property uriSource: String
+    property showAsMonochrome: Bool = true
+    slot none
+  }
+
+  provides component AnimatedIcon {
+    doc: "State-driven Lottie-backed Fluent icon that animates smoothly on pointer and control state transitions."
+    styles: [framework_element, icon]
+    property source: String
+    property state: String = "Normal"
+    property fallbackIcon: String = ""
+    slot fallbackIcon
+  }
+
+  provides component AnimatedVisualPlayer {
+    doc: "Hardware-accelerated Lottie and Composition animated vector visual player."
+    styles: [framework_element, surface]
+    property source: String
+    property autoPlay: Bool = true
+    property playbackRate: Float = 1.0
+    property stretch: String = "uniform"
+    property fromProgress: Float = 0.0
+    property toProgress: Float = 1.0
+    property looping: Bool = true
+    slot fallbackContent
+  }
+
+  provides component InfoBadge {
+    doc: "Compact notification dot, numeric counter, or icon badge for NavigationView items and controls."
+    styles: [framework_element, control]
+    property value: Int = -1
+    property icon: String = ""
+    property severity: String = "attention"
+    slot icon
+  }
+
+  // =========================================================================
+  // Buttons, Toggles & Selection Controls
+  // =========================================================================
+
+  provides component Button {
+    doc: "Standard Fluent push button invoking an action or opening an attached flyout when clicked."
+    styles: [framework_element, surface, padding, control]
+    property content: String = ""
+    event click()
+    slot default
+    slot flyout
+  }
+
+  provides component HyperlinkButton {
+    doc: "Fluent button styled as an inline hyperlink for navigating to a URI or invoking an in-app action."
+    styles: [framework_element, surface, padding, control]
+    property content: String = ""
+    property navigateUri: String = ""
+    event click()
+    slot default
+  }
+
+  provides component RepeatButton {
+    doc: "Button that raises repeated click events continuously while pressed and held."
+    styles: [framework_element, surface, padding, control]
+    property content: String = ""
+    property delay: Int = 250
+    property interval: Int = 33
+    event click()
+    slot default
+  }
+
+  provides component ToggleButton {
+    doc: "Button that retains its pressed or checked state when clicked, with optional indeterminate third state."
+    styles: [framework_element, surface, padding, control]
+    property content: String = ""
+    property checked: Bool = false
+    property isThreeState: Bool = false
+    event checked()
+    event unchecked()
+    event indeterminate()
+    event click()
+    slot default
+  }
+
+  provides component DropDownButton {
+    doc: "Button displaying a chevron indicator that opens an attached flyout menu when clicked."
+    styles: [framework_element, surface, padding, control]
+    property content: String = ""
+    event click()
+    slot default
+    slot flyout
+  }
+
+  provides component SplitButton {
+    doc: "Dual-part button with a primary action surface and an adjacent chevron that opens a flyout of secondary options."
+    styles: [framework_element, surface, padding, control]
+    property content: String = ""
+    event click()
+    slot default
+    slot flyout
+  }
+
+  provides component ToggleSplitButton {
+    doc: "SplitButton whose primary action toggles between checked and unchecked states alongside a flyout chevron."
+    styles: [framework_element, surface, padding, control]
+    property content: String = ""
+    property checked: Bool = false
+    event checkedChanged(checked: Bool)
+    slot default
+    slot flyout
+  }
+
+  provides component CheckBox {
+    doc: "Fluent checkable box supporting two-state or three-state (indeterminate) boolean selection."
+    styles: [framework_element, surface, padding, control]
+    property content: String = ""
+    property isChecked: Bool = false
+    property isThreeState: Bool = false
+    event checked()
+    event unchecked()
+    event indeterminate()
+    event click()
+    slot default
+  }
+
+  provides component RadioButton {
+    doc: "Single mutually exclusive option button belonging to a named radio group."
+    styles: [framework_element, surface, padding, control]
+    property content: String = ""
+    property groupName: String = ""
+    property checked: Bool = false
+    event checked()
+    event unchecked()
+    slot default
+  }
+
+  provides component RadioButtons {
+    doc: "WinUI 3 grouped container that arranges mutually exclusive radio options in columns with a shared header."
+    styles: [framework_element, surface, padding, control]
+    property header: String = ""
+    property selectedIndex: Int = -1
+    property maxColumns: Int = 1
+    event selectionChanged(index: Int)
+    slot default
+    slot header
+  }
+
+  provides component ToggleSwitch {
+    doc: "Fluent binary on/off switch with optional header and customizable on/off labels."
+    styles: [framework_element, surface, padding, control]
+    property header: String = ""
+    property isOn: Bool = false
+    property onContent: String = "On"
+    property offContent: String = "Off"
+    event toggled(isOn: Bool)
+    slot header
+    slot onContent
+    slot offContent
+  }
+
+  provides component Slider {
+    doc: "Fluent range slider for selecting a numeric value along a horizontal or vertical track."
+    styles: [framework_element, surface, padding, control]
+    property header: String = ""
+    property value: Float = 0.0
+    property minimum: Float = 0.0
+    property maximum: Float = 100.0
+    property stepFrequency: Float = 1.0
+    property tickFrequency: Float = 0.0
+    property tickPlacement: String = "none"
+    property orientation: String = "horizontal"
+    property snapsTo: String = "stepValues"
+    property isThumbToolTipEnabled: Bool = true
+    event valueChanged(oldValue: Float, newValue: Float)
+    slot header
+  }
+
+  provides component RatingControl {
+    doc: "Interactive star rating input and display control supporting clearable and half-star precision."
+    styles: [framework_element, surface, padding, control]
+    property value: Float = -1.0
+    property placeholderValue: Float = -1.0
+    property maxRating: Int = 5
+    property caption: String = ""
+    property isClearEnabled: Bool = true
+    property isReadOnly: Bool = false
+    event valueChanged(value: Float)
+    slot none
+  }
+
+  // =========================================================================
+  // Text, Numeric, Date, Time & Color Inputs
+  // =========================================================================
+
+  provides component TextBox {
+    doc: "Single-line or multi-line Fluent plain-text input field with header, placeholder, and spell-check support."
+    styles: [framework_element, surface, padding, control, typography]
+    property header: String = ""
+    property text: String = ""
+    property placeholderText: String = ""
+    property acceptsReturn: Bool = false
+    property isReadOnly: Bool = false
+    property isSpellCheckEnabled: Bool = true
+    property maxLength: Int = 0
+    property textWrapping: String = "noWrap"
+    event textChanged(text: String)
+    event textChanging(text: String)
+    event selectionChanged(start: Int, length: Int)
+    slot header
+    slot description
+  }
+
+  provides component PasswordBox {
+    doc: "Secure Fluent password entry field with configurable mask character and reveal button."
+    styles: [framework_element, surface, padding, control, typography]
+    property header: String = ""
+    property password: String = ""
+    property placeholder: String = ""
+    property passwordChar: String = "●"
+    property passwordRevealMode: String = "peek"
+    property maxLength: Int = 0
+    event passwordChanged(password: String)
+    slot header
+    slot description
+  }
+
+  provides component AutoSuggestBox {
+    doc: "Search and text input control with live dropdown suggestion list and query submission."
+    styles: [framework_element, surface, padding, control, typography]
+    property header: String = ""
+    property text: String = ""
+    property placeholder: String = ""
+    property queryIcon: String = ""
+    property items: List(String) = []
+    property isSuggestionListOpen: Bool = false
+    property autoMaximizeSuggestionArea: Bool = false
+    event textChanged(text: String, reason: String)
+    event suggestionChosen(item: String)
+    event querySubmitted(queryText: String, chosenSuggestion: String)
+    slot header
+    slot queryIcon
+    slot description
+  }
+
+  provides component NumberBox {
+    doc: "Fluent numeric input supporting inline arithmetic expressions, spin buttons, and range clamping."
+    styles: [framework_element, surface, padding, control, typography]
+    property header: String = ""
+    property placeholder: String = ""
+    property value: Float = 0.0
+    property minimum: Float = -1000000000.0
+    property maximum: Float = 1000000000.0
+    property smallChange: Float = 1.0
+    property largeChange: Float = 10.0
+    property spinButtonPlacementMode: String = "hidden"
+    property acceptsExpression: Bool = false
+    property isWrapEnabled: Bool = false
+    event valueChanged(oldValue: Float, newValue: Float)
+    slot header
+    slot description
+  }
+
+  provides component RichEditBox {
+    doc: "Multi-line rich text editor supporting formatted text, selection, and spell checking."
+    styles: [framework_element, surface, padding, control, typography]
+    property header: String = ""
+    property placeholder: String = ""
+    property text: String = ""
+    property isReadOnly: Bool = false
+    property acceptsReturn: Bool = true
+    property isSpellCheckEnabled: Bool = true
+    property isColorFontEnabled: Bool = true
+    event textChanged(text: String)
+    event selectionChanged(start: Int, length: Int)
+    slot header
+    slot description
+  }
+
+  provides component ComboBox {
+    doc: "Fluent dropdown selection box with optional editable text entry, header, and placeholder."
+    styles: [framework_element, surface, padding, control]
+    property header: String = ""
+    property placeholder: String = ""
+    property selectedIndex: Int = -1
+    property text: String = ""
+    property isEditable: Bool = false
+    property isDropDownOpen: Bool = false
+    property maxDropDownHeight: Float = 504.0
+    event selectionChanged(index: Int)
+    event textSubmitted(text: String)
+    event dropDownOpened()
+    event dropDownClosed()
+    slot default
+    slot header
+    slot description
+  }
+
+  provides component CalendarDatePicker {
+    doc: "Compact text-box date picker that opens a full CalendarView flyout for date selection."
+    styles: [framework_element, surface, padding, control]
+    property header: String = ""
+    property placeholder: String = "Pick a date"
+    property date: String = ""
+    property minDate: String = ""
+    property maxDate: String = ""
+    property isCalendarOpen: Bool = false
+    property isTodayHighlighted: Bool = true
+    property firstDayOfWeek: String = "sunday"
+    event dateChanged(date: String)
+    event opened()
+    event closed()
+    slot header
+    slot description
+  }
+
+  provides component CalendarView {
+    doc: "Inline interactive month, year, and decade calendar supporting single or multiple date selection."
+    styles: [framework_element, surface, padding, control]
+    property selectionMode: String = "single"
+    property displayMode: String = "month"
+    property minDate: String = ""
+    property maxDate: String = ""
+    property isTodayHighlighted: Bool = true
+    property isOutOfScopeEnabled: Bool = true
+    property firstDayOfWeek: String = "sunday"
+    property numberOfWeeksInView: Int = 6
+    event selectedDatesChanged(addedDates: List(String), removedDates: List(String))
+    slot none
+  }
+
+  provides component DatePicker {
+    doc: "Wheel-style Fluent date selector with configurable day, month, and year columns."
+    styles: [framework_element, surface, padding, control]
+    property header: String = ""
+    property selectedDate: String = ""
+    property minYear: Int = 1920
+    property maxYear: Int = 2120
+    property dayVisible: Bool = true
+    property monthVisible: Bool = true
+    property yearVisible: Bool = true
+    event selectedDateChanged(date: String)
+    slot header
+  }
+
+  provides component TimePicker {
+    doc: "Wheel-style Fluent time selector with 12-hour or 24-hour clock format and minute increments."
+    styles: [framework_element, surface, padding, control]
+    property header: String = ""
+    property selectedTime: String = ""
+    property clockIdentifier: String = "12HourClock"
+    property minuteIncrement: Int = 1
+    event selectedTimeChanged(time: String)
+    slot header
+  }
+
+  provides component ColorPicker {
+    doc: "Full Fluent color spectrum, HSV/RGB channel inputs, hex field, and optional alpha slider."
+    styles: [framework_element, surface, padding, control]
+    property color: String = "#FFFFFFFF"
+    property colorSpectrumShape: String = "box"
+    property isAlphaEnabled: Bool = false
+    property isAlphaSliderVisible: Bool = true
+    property isAlphaTextInputVisible: Bool = true
+    property isColorSpectrumVisible: Bool = true
+    property isColorSliderVisible: Bool = true
+    property isColorChannelTextInputVisible: Bool = true
+    property isHexInputVisible: Bool = true
+    property isMoreButtonVisible: Bool = false
+    event colorChanged(oldColor: String, newColor: String)
+    slot none
+  }
+
+  // =========================================================================
+  // Collections & Virtualized Views
+  // =========================================================================
+
+  provides component ListView {
+    doc: "Virtualized vertical list control with single, multiple, or extended selection, headers, drag-and-drop, and item click support."
+    styles: [framework_element, surface, padding, layout, control]
+    property selectionMode: String = "single"
+    property selectedIndex: Int = -1
+    property isItemClickEnabled: Bool = false
+    property canReorderItems: Bool = false
+    property canDragItems: Bool = false
+    property allowDrop: Bool = false
+    event selectionChanged(index: Int)
+    event itemClick(index: Int)
+    slot default
+    slot header
+    slot footer
+  }
+
+  provides component GridView {
+    doc: "Virtualized multi-column tile grid with selection, headers, and item click support."
+    styles: [framework_element, surface, padding, layout, control]
+    property selectionMode: String = "single"
+    property selectedIndex: Int = -1
+    property isItemClickEnabled: Bool = false
+    property canReorderItems: Bool = false
+    property canDragItems: Bool = false
+    property allowDrop: Bool = false
+    event selectionChanged(index: Int)
+    event itemClick(index: Int)
+    slot default
+    slot header
+    slot footer
+  }
+
+  provides component TreeView {
+    doc: "Hierarchical collapsible tree control supporting nested nodes, selection, and drag-and-drop reordering."
+    styles: [framework_element, surface, padding, layout, control]
+    property selectionMode: String = "single"
+    property canReorderItems: Bool = true
+    property canDragItems: Bool = true
+    property allowDrop: Bool = true
+    event itemInvoked(id: String)
+    event expanding(id: String)
+    event collapsed(id: String)
+    event selectionChanged(ids: List(String))
+    slot default
+  }
+
+  provides component TreeViewItem {
+    doc: "Expandable node inside a TreeView containing content and nested child TreeViewItems."
+    styles: [framework_element, surface, padding, control]
+    property id: String = ""
+    property content: String = ""
+    property isExpanded: Bool = false
+    property hasUnrealizedChildren: Bool = false
+    property isSelected: Bool = false
+    slot default
+    slot children
+  }
+
+  provides component ItemsRepeater {
+    doc: "High-performance virtualizing data repeater panel with pluggable stack, uniform grid, or lined flow layouts."
+    styles: [framework_element, layout]
+    property layout: String = "stack"
+    property orientation: String = "vertical"
+    property spacing: Float = 0.0
+    property horizontalCacheLength: Float = 2.0
+    property verticalCacheLength: Float = 2.0
+    event elementPrepared(index: Int)
+    event elementClearing(index: Int)
+    slot default
+  }
+
+  provides component ItemsView {
+    doc: "Modern WinUI 3 virtualized collection view combining ItemsRepeater layouts with built-in ScrollView, selection, and item invocation."
+    styles: [framework_element, surface, padding, layout, control]
+    property layout: String = "stack"
+    property selectionMode: String = "single"
+    property isItemInvokedEnabled: Bool = false
+    property selectedIndex: Int = -1
+    event selectionChanged(index: Int)
+    event itemInvoked(index: Int)
+    slot default
+  }
+
+  provides component FlipView {
+    doc: "One-item-at-a-time paged gallery view with touch swipe, navigation buttons, and keyboard arrows."
+    styles: [framework_element, surface, padding, layout, control]
+    property selectedIndex: Int = 0
+    property useTouchAnimationsForAllNavigation: Bool = true
+    event selectionChanged(index: Int)
+    slot default
+  }
+
+  // =========================================================================
+  // Dialogs, Flyouts, Callouts & Status Indicators
+  // =========================================================================
+
+  provides component ContentDialog {
+    doc: "Modal Fluent dialog with primary, secondary, and close actions."
+    styles: [framework_element, surface, padding, control]
+    property title: String = ""
+    property open: Bool = false
+    property primaryButtonText: String = ""
+    property secondaryButtonText: String = ""
+    property closeButtonText: String = "Close"
+    property defaultButton: String = "none"
+    property isPrimaryButtonEnabled: Bool = true
+    property isSecondaryButtonEnabled: Bool = true
+    property fullSizeDesired: Bool = false
+    event primaryClick()
+    event secondaryClick()
+    event close()
+    slot default
+  }
+
+  provides component TeachingTip {
+    doc: "Semi-persistent Fluent callout for contextual onboarding, tips, and non-blocking notifications with optional tail and hero content."
+    styles: [framework_element, surface, padding, control]
+    property title: String = ""
+    property subtitle: String = ""
+    property open: Bool = false
+    property isLightDismissEnabled: Bool = false
+    property preferredPlacement: String = "auto"
+    property actionButtonContent: String = ""
+    property closeButtonContent: String = ""
+    property heroContentPlacement: String = "auto"
+    property tailVisibility: String = "auto"
+    event actionClick()
+    event closeClick()
+    event closed(reason: String)
+    slot default
+    slot icon
+    slot heroContent
+  }
+
+  provides component InfoBar {
+    doc: "Inline Fluent status banner (informational, success, warning, error) with optional action and dismiss button."
+    styles: [framework_element, surface, padding, control]
+    property title: String
+    property message: String = ""
+    property severity: String = "informational"
+    property open: Bool = true
+    property closable: Bool = true
+    property isIconVisible: Bool = true
+    event close()
+    slot action
+    slot content
+  }
+
+  provides component ProgressBar {
+    doc: "Horizontal Fluent progress indicator supporting determinate percentage, indeterminate animation, paused, and error states."
+    styles: [framework_element, control]
+    property value: Float = 0.0
+    property minimum: Float = 0.0
+    property maximum: Float = 100.0
+    property isIndeterminate: Bool = false
+    property showPaused: Bool = false
+    property showError: Bool = false
+    slot none
+  }
+
+  provides component ProgressRing {
+    doc: "Circular Fluent progress indicator supporting indeterminate spinner and determinate ring modes."
+    styles: [framework_element, control]
+    property isActive: Bool = true
+    property isIndeterminate: Bool = true
+    property value: Float = 0.0
+    property minimum: Float = 0.0
+    property maximum: Float = 100.0
+    slot none
+  }
+
+  provides component ToolTip {
+    doc: "Floating informational popup displayed on pointer hover or keyboard focus over an element."
+    styles: [framework_element, surface, padding, control]
+    property content: String = ""
+    property open: Bool = false
+    property placement: String = "top"
+    property horizontalOffset: Float = 0.0
+    property verticalOffset: Float = 0.0
+    event opened()
+    event closed()
+    slot default
+  }
+
+  provides component Flyout {
+    doc: "Light-dismiss floating surface anchored to a target element for contextual UI or confirmations."
+    styles: [framework_element, surface, padding, control]
+    property open: Bool = false
+    property placement: String = "top"
+    property lightDismissOverlayMode: String = "auto"
+    property shouldConstrainToRootBounds: Bool = true
+    event opening()
+    event opened()
+    event closing()
+    event closed()
+    slot default
+  }
+
+  // =========================================================================
+  // Web, Media, GPU, Gestures & Scroll Effects
+  // =========================================================================
+
+  provides component WebView2 {
+    doc: "Embedded Chromium-based Microsoft Edge WebView2 browser control."
+    styles: [framework_element, surface]
+    property source: String = ""
+    property html: String = ""
+    property defaultBackgroundColor: String = "#FFFFFFFF"
+    event navigationStarting(uri: String)
+    event navigationCompleted(isSuccess: Bool)
+    event webMessageReceived(message: String)
+    event coreWebView2Initialized()
+    slot none
+  }
+
+  provides component MediaPlayerElement {
+    doc: "Native WinUI 3 audio and video playback surface with built-in Fluent transport controls."
+    styles: [framework_element, surface]
+    property source: String = ""
+    property posterSource: String = ""
+    property autoPlay: Bool = false
+    property areTransportControlsEnabled: Bool = true
+    property isFullWindow: Bool = false
+    property stretch: String = "uniform"
+    event mediaOpened()
+    event mediaEnded()
+    event mediaFailed(errorMessage: String)
+    slot transportControls
+  }
+
+  provides component SwapChainPanel {
+    doc: "DirectX IDXGISwapChain hosting surface for high-frame-rate 3D, GPU, and custom rendering backed by a host Handle."
+    styles: [framework_element, surface]
+    property surface: Handle
+    property compositionScaleX: Float = 1.0
+    property compositionScaleY: Float = 1.0
+    event compositionScaleChanged(scaleX: Float, scaleY: Float)
+    event sizeChanged(width: Float, height: Float)
+    slot default
+  }
+
+  provides component ParallaxView {
+    doc: "Scroll-linked parallax container translating background content at a configurable ratio relative to a scroll source."
+    styles: [framework_element, surface]
+    property horizontalShift: Float = 0.0
+    property verticalShift: Float = 0.0
+    property horizontalSourceStartOffset: Float = 0.0
+    property verticalSourceStartOffset: Float = 0.0
+    property isHorizontalShiftClamped: Bool = true
+    property isVerticalShiftClamped: Bool = true
+    slot default
+  }
+
+  provides component RefreshContainer {
+    doc: "Pull-to-refresh container wrapping scrollable content with a native Fluent refresh visualizer."
+    styles: [framework_element, surface]
+    property pullDirection: String = "topToBottom"
+    event refreshRequested()
+    slot default
+  }
+
+  provides component SwipeControl {
+    doc: "Touch-friendly container revealing directional swipe action items when swiped across."
+    styles: [framework_element, surface]
+    slot default
+    slot leftItems
+    slot rightItems
+    slot topItems
+    slot bottomItems
+  }
+
+  provides component SwipeItem {
+    doc: "Individual directional swipe command hosted inside a SwipeControl slot."
+    styles: [framework_element, surface, control]
+    property text: String = ""
+    property icon: String = ""
+    property behaviorOnInvoked: String = "auto"
+    event invoked()
+    slot icon
+  }
+
+  provides component SemanticZoom {
+    doc: "Zoomable collection container enabling switching between zoomed-in detail and zoomed-out group overview views."
+    styles: [framework_element, surface, padding, control]
+    property isZoomedInViewActive: Bool = true
+    property canChangeViews: Bool = true
+    property isZoomOutButtonEnabled: Bool = true
+    event viewChangeStarted(isZoomedInView: Bool)
+    event viewChangeCompleted(isZoomedInView: Bool)
+    slot zoomedInView
+    slot zoomedOutView
+  }
+
+  provides component AnnotatedScrollBar {
+    doc: "WinUI 3 vertical scrollbar with interactive section labels and a hover detail tooltip for large collections."
+    styles: [framework_element, control]
+    property smallChange: Float = 1.0
+    event scrolling(scrollOffset: Float, kind: String)
+    event detailLabelRequested(scrollOffset: Float)
+    slot none
+  }
+
+  provides component MapControl {
+    doc: "Native WinUI 3 interactive map view powered by Azure Maps with zoom, center coordinates, and interactive layers."
+    styles: [framework_element, surface]
+    property mapServiceToken: String = ""
+    property centerLatitude: Float = 0.0
+    property centerLongitude: Float = 0.0
+    property zoomLevel: Float = 1.0
+    property interactiveControlsVisible: Bool = true
+    event mapElementClick(latitude: Float, longitude: Float)
+    slot default
+  }
+}
+
+module std {
+  component Box {
+    fun render {
+      <winui::Border>
+        <slot />
+      </winui::Border>
+    }
+  }
+
+  component Column {
+    property spacing: Float = 0.0
+    fun render {
+      <winui::StackPanel orientation="vertical" spacing={spacing}>
+        <slot />
+      </winui::StackPanel>
+    }
+  }
+
+  component Row {
+    property spacing: Float = 0.0
+    fun render {
+      <winui::StackPanel orientation="horizontal" spacing={spacing}>
+        <slot />
+      </winui::StackPanel>
+    }
+  }
+
+  component Text {
+    property text: String = ""
+    fun render {
+      <winui::TextBlock text={text}>
+        <slot />
+      </winui::TextBlock>
+    }
+  }
+
+  component Heading {
+    property level: Int = 1
+    property text: String = ""
+    style heading {
+      font-weight: semibold;
+      font-size: 22px;
+    }
+    fun render {
+      <winui::TextBlock::heading text={text}>
+        <slot />
+      </winui::TextBlock>
+    }
+  }
+
+  component Button {
+    property disabled: Bool = false
+    event click()
+    fun render {
+      <winui::Button is-enabled={!disabled} onClick={emit click()}>
+        <slot />
+      </winui::Button>
+    }
+  }
+
+  component Image {
+    property src: String
+    property alt: String = ""
+    fun render {
+      <winui::Image source={src} yuai:label={alt} />
+    }
+  }
+
+  component ScrollView {
+    fun render {
+      <winui::ScrollViewer>
+        <slot />
+      </winui::ScrollViewer>
+    }
+  }
+
+  component Dialog {
+    property title: String = ""
+    property open: Bool = false
+    event close()
+    fun render {
+      <winui::ContentDialog title={title} open={open} onClose={emit close()}>
+        <slot />
+      </winui::ContentDialog>
+    }
+  }
+}
