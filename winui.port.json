@@ -9,58 +9,165 @@
   ],
   "widgets": [
     "NavigationView",
-    "CommandBar",
-    "InfoBar",
+    "NavigationViewItem",
+    "NavigationViewItemHeader",
+    "NavigationViewItemSeparator",
     "TabView",
+    "TabViewItem",
+    "BreadcrumbBar",
+    "SplitView",
+    "TitleBar",
+    "Pivot",
+    "PivotItem",
+    "SelectorBar",
+    "SelectorBarItem",
+    "PipsPager",
+    "CommandBar",
+    "CommandBarFlyout",
+    "AppBarButton",
+    "AppBarToggleButton",
+    "AppBarSeparator",
+    "MenuBar",
+    "MenuBarItem",
+    "MenuFlyout",
+    "MenuFlyoutItem",
+    "MenuFlyoutSubItem",
+    "MenuFlyoutSeparator",
+    "ToggleMenuFlyoutItem",
+    "RadioMenuFlyoutItem",
+    "DropDownButton",
+    "SplitButton",
+    "ToggleSplitButton",
+    "Flyout",
     "ContentDialog",
+    "InfoBar",
+    "InfoBadge",
     "TeachingTip",
-    "SwapChainPanel"
+    "ToolTip",
+    "ProgressBar",
+    "ProgressRing",
+    "NumberBox",
+    "AutoSuggestBox",
+    "PasswordBox",
+    "RichEditBox",
+    "Slider",
+    "RatingControl",
+    "RadioButtons",
+    "RadioButton",
+    "ComboBox",
+    "DatePicker",
+    "CalendarDatePicker",
+    "CalendarView",
+    "TimePicker",
+    "ColorPicker",
+    "ToggleButton",
+    "HyperlinkButton",
+    "RepeatButton",
+    "ListView",
+    "GridView",
+    "TreeView",
+    "TreeViewItem",
+    "ItemsRepeater",
+    "ItemsView",
+    "FlipView",
+    "Expander",
+    "VariableSizedWrapGrid",
+    "Viewbox",
+    "RefreshContainer",
+    "SwipeControl",
+    "SwipeItem",
+    "TwoPaneView",
+    "ParallaxView",
+    "SemanticZoom",
+    "AnnotatedScrollBar",
+    "Image",
+    "PersonPicture",
+    "SymbolIcon",
+    "FontIcon",
+    "PathIcon",
+    "BitmapIcon",
+    "AnimatedIcon",
+    "AnimatedVisualPlayer",
+    "MediaPlayerElement",
+    "WebView2",
+    "SwapChainPanel",
+    "Canvas",
+    "RichTextBlock",
+    "MapControl"
   ],
   "components": [
     {
       "name": "NavigationView",
-      "doc": "WinUI 3 Fluent navigation shell with collapsible pane and content frame.",
+      "doc": "WinUI 3 Fluent navigation shell with collapsible pane, header, and content frame.",
       "properties": [
         { "name": "paneTitle", "ty": "String", "default": "" },
         { "name": "paneOpen", "ty": "Bool", "default": true },
-        { "name": "paneDisplayMode", "ty": "String", "default": "auto" }
+        { "name": "paneDisplayMode", "ty": "String", "default": "auto" },
+        { "name": "selectedTag", "ty": "String", "default": "" },
+        { "name": "isBackButtonVisible", "ty": "String", "default": "auto" },
+        { "name": "isBackEnabled", "ty": "Bool", "default": false },
+        { "name": "isSettingsVisible", "ty": "Bool", "default": true },
+        { "name": "isPaneToggleButtonVisible", "ty": "Bool", "default": true },
+        { "name": "openPaneLength", "ty": "Float", "default": 320.0 },
+        { "name": "compactPaneLength", "ty": "Float", "default": 48.0 }
       ],
       "events": [
         { "name": "itemInvoked", "params": [{ "name": "tag", "ty": "String" }] },
-        { "name": "backRequested", "params": [] }
+        { "name": "selectionChanged", "params": [{ "name": "tag", "ty": "String" }] },
+        { "name": "backRequested", "params": [] },
+        { "name": "paneOpening", "params": [] },
+        { "name": "paneClosing", "params": [] }
       ],
-      "slots": { "default": true, "named": ["menuItems", "footerMenuItems", "header"] }
+      "slots": {
+        "default": true,
+        "named": ["menuItems", "footerMenuItems", "header", "paneHeader", "paneFooter", "paneCustomContent", "autoSuggestBox"]
+      }
     },
     {
-      "name": "CommandBar",
-      "doc": "Fluent top/bottom toolbar with primary and overflow commands.",
+      "name": "NavigationViewItem",
+      "doc": "Selectable navigation item inside a NavigationView pane or top bar with optional icon, InfoBadge, and nested child items.",
       "properties": [
-        { "name": "defaultLabelPosition", "ty": "String", "default": "right" }
-      ],
-      "events": [],
-      "slots": { "default": true, "named": ["primaryCommands", "secondaryCommands"] }
-    },
-    {
-      "name": "InfoBar",
-      "doc": "Inline Fluent status banner (informational, success, warning, error).",
-      "properties": [
-        { "name": "title", "ty": "String", "required": true },
-        { "name": "message", "ty": "String", "default": "" },
-        { "name": "severity", "ty": "String", "default": "informational" },
-        { "name": "open", "ty": "Bool", "default": true },
-        { "name": "closable", "ty": "Bool", "default": true }
+        { "name": "content", "ty": "String", "default": "" },
+        { "name": "tag", "ty": "String", "default": "" },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "selectsOnInvoked", "ty": "Bool", "default": true },
+        { "name": "isExpanded", "ty": "Bool", "default": false },
+        { "name": "hasUnrealizedChildren", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
       ],
       "events": [
-        { "name": "close", "params": [] }
+        { "name": "expanding", "params": [] },
+        { "name": "collapsed", "params": [] }
       ],
-      "slots": { "default": false, "named": ["action"] }
+      "slots": { "default": true, "named": ["icon", "infoBadge", "menuItems"] }
+    },
+    {
+      "name": "NavigationViewItemHeader",
+      "doc": "Section header label grouping related items inside a NavigationView menu.",
+      "properties": [
+        { "name": "content", "ty": "String", "required": true }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "NavigationViewItemSeparator",
+      "doc": "Visual divider line separating groups of items inside a NavigationView menu.",
+      "properties": [],
+      "events": [],
+      "slots": { "default": false, "named": [] }
     },
     {
       "name": "TabView",
-      "doc": "Fluent multi-document tab strip with add/close support.",
+      "doc": "Fluent multi-document tab strip supporting adding, closing, and reordering tabs.",
       "properties": [
         { "name": "selectedIndex", "ty": "Int", "default": 0 },
-        { "name": "addTabVisible", "ty": "Bool", "default": true }
+        { "name": "addTabVisible", "ty": "Bool", "default": true },
+        { "name": "tabWidthMode", "ty": "String", "default": "equal" },
+        { "name": "closeButtonOverlayMode", "ty": "String", "default": "auto" },
+        { "name": "canDragTabs", "ty": "Bool", "default": false },
+        { "name": "canReorderTabs", "ty": "Bool", "default": true },
+        { "name": "allowDropTabs", "ty": "Bool", "default": false }
       ],
       "events": [
         { "name": "select", "params": [{ "name": "index", "ty": "Int" }] },
@@ -70,16 +177,1177 @@
       "slots": { "default": true, "named": ["stripHeader", "stripFooter"] }
     },
     {
+      "name": "TabViewItem",
+      "doc": "Individual tab header and page content hosted inside a TabView.",
+      "properties": [
+        { "name": "header", "ty": "String", "required": true },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "closable", "ty": "Bool", "default": true },
+        { "name": "selected", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "closeRequested", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["icon", "header"] }
+    },
+    {
+      "name": "BreadcrumbBar",
+      "doc": "Horizontal path trail showing the user's hierarchy of folders or pages.",
+      "properties": [
+        { "name": "items", "ty": "List(String)", "default": [] }
+      ],
+      "events": [
+        { "name": "itemClicked", "params": [{ "name": "index", "ty": "Int" }, { "name": "item", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "SplitView",
+      "doc": "Two-part container with a collapsible pane and a primary content area.",
+      "properties": [
+        { "name": "isPaneOpen", "ty": "Bool", "default": false },
+        { "name": "displayMode", "ty": "String", "default": "overlay" },
+        { "name": "panePlacement", "ty": "String", "default": "left" },
+        { "name": "openPaneLength", "ty": "Float", "default": 320.0 },
+        { "name": "compactPaneLength", "ty": "Float", "default": 48.0 },
+        { "name": "lightDismissOverlayMode", "ty": "String", "default": "auto" }
+      ],
+      "events": [
+        { "name": "paneOpening", "params": [] },
+        { "name": "paneOpened", "params": [] },
+        { "name": "paneClosing", "params": [] },
+        { "name": "paneClosed", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["pane"] }
+    },
+    {
+      "name": "TitleBar",
+      "doc": "WinUI 3 custom window title bar with icon, title, subtitle, back button, and custom header, content, and footer slots.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "isBackButtonVisible", "ty": "Bool", "default": false },
+        { "name": "isBackButtonEnabled", "ty": "Bool", "default": true },
+        { "name": "isPaneToggleButtonVisible", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "backRequested", "params": [] },
+        { "name": "paneToggleRequested", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["icon", "leftHeader", "content", "rightFooter"] }
+    },
+    {
+      "name": "Pivot",
+      "doc": "Headered section switcher for quick navigation across related views.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "selectedIndex", "ty": "Int", "default": 0 },
+        { "name": "isLocked", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "selectionChanged", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": ["leftHeader", "rightHeader"] }
+    },
+    {
+      "name": "PivotItem",
+      "doc": "Individual headered content section inside a Pivot control.",
+      "properties": [
+        { "name": "header", "ty": "String", "required": true }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["header"] }
+    },
+    {
+      "name": "SelectorBar",
+      "doc": "Lightweight Fluent horizontal view switcher for toggling between related views or filters.",
+      "properties": [
+        { "name": "selectedIndex", "ty": "Int", "default": 0 }
+      ],
+      "events": [
+        { "name": "selectionChanged", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "SelectorBarItem",
+      "doc": "Selectable text-and-icon item hosted inside a SelectorBar.",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "selected", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["icon"] }
+    },
+    {
+      "name": "PipsPager",
+      "doc": "Configurable dot-indicator pager for navigating paginated collections such as a FlipView.",
+      "properties": [
+        { "name": "numberOfPages", "ty": "Int", "default": 1 },
+        { "name": "selectedPageIndex", "ty": "Int", "default": 0 },
+        { "name": "maxVisiblePips", "ty": "Int", "default": 5 },
+        { "name": "orientation", "ty": "String", "default": "horizontal" },
+        { "name": "previousButtonVisibility", "ty": "String", "default": "collapsed" },
+        { "name": "nextButtonVisibility", "ty": "String", "default": "collapsed" },
+        { "name": "wrapMode", "ty": "String", "default": "none" }
+      ],
+      "events": [
+        { "name": "selectedIndexChanged", "params": [{ "name": "index", "ty": "Int" }, { "name": "previousIndex", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "CommandBar",
+      "doc": "Fluent top or bottom toolbar with primary commands and an expandable overflow menu.",
+      "properties": [
+        { "name": "defaultLabelPosition", "ty": "String", "default": "right" },
+        { "name": "isOpen", "ty": "Bool", "default": false },
+        { "name": "isSticky", "ty": "Bool", "default": false },
+        { "name": "closedDisplayMode", "ty": "String", "default": "compact" },
+        { "name": "overflowButtonVisibility", "ty": "String", "default": "auto" }
+      ],
+      "events": [
+        { "name": "opening", "params": [] },
+        { "name": "opened", "params": [] },
+        { "name": "closing", "params": [] },
+        { "name": "closed", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["primaryCommands", "secondaryCommands", "content"] }
+    },
+    {
+      "name": "CommandBarFlyout",
+      "doc": "Contextual floating command bar combining quick icon actions with a secondary overflow menu.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "placement", "ty": "String", "default": "auto" },
+        { "name": "alwaysExpanded", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "opening", "params": [] },
+        { "name": "opened", "params": [] },
+        { "name": "closing", "params": [] },
+        { "name": "closed", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["primaryCommands", "secondaryCommands"] }
+    },
+    {
+      "name": "AppBarButton",
+      "doc": "Fluent toolbar button with icon, label, keyboard accelerator text, and optional flyout.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "labelPosition", "ty": "String", "default": "default" },
+        { "name": "isCompact", "ty": "Bool", "default": false },
+        { "name": "keyboardAcceleratorText", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["icon", "flyout"] }
+    },
+    {
+      "name": "AppBarToggleButton",
+      "doc": "Checkable Fluent toolbar button supporting two-state or three-state toggle behavior.",
+      "properties": [
+        { "name": "label", "ty": "String", "default": "" },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "checked", "ty": "Bool", "default": false },
+        { "name": "isThreeState", "ty": "Bool", "default": false },
+        { "name": "labelPosition", "ty": "String", "default": "default" },
+        { "name": "isCompact", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "checked", "params": [] },
+        { "name": "unchecked", "params": [] },
+        { "name": "indeterminate", "params": [] },
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["icon"] }
+    },
+    {
+      "name": "AppBarSeparator",
+      "doc": "Visual separator dividing groups of buttons inside a CommandBar or CommandBarFlyout.",
+      "properties": [
+        { "name": "isCompact", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "MenuBar",
+      "doc": "Classic desktop horizontal menu bar hosting top-level MenuBarItem dropdown menus.",
+      "properties": [],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "MenuBarItem",
+      "doc": "Top-level menu heading inside a MenuBar that opens a dropdown of menu items.",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "MenuFlyout",
+      "doc": "Lightweight contextual dropdown or context menu of commands, toggles, and submenus.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "placement", "ty": "String", "default": "auto" }
+      ],
+      "events": [
+        { "name": "opening", "params": [] },
+        { "name": "opened", "params": [] },
+        { "name": "closing", "params": [] },
+        { "name": "closed", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "MenuFlyoutItem",
+      "doc": "Clickable command item inside a MenuFlyout or MenuBarItem.",
+      "properties": [
+        { "name": "text", "ty": "String", "required": true },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "keyboardAcceleratorText", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["icon"] }
+    },
+    {
+      "name": "MenuFlyoutSubItem",
+      "doc": "Cascading submenu item inside a MenuFlyout or MenuBarItem.",
+      "properties": [
+        { "name": "text", "ty": "String", "required": true },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["icon"] }
+    },
+    {
+      "name": "MenuFlyoutSeparator",
+      "doc": "Horizontal divider separating groups of items in a MenuFlyout.",
+      "properties": [],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "ToggleMenuFlyoutItem",
+      "doc": "Checkable menu item inside a MenuFlyout that toggles a boolean option.",
+      "properties": [
+        { "name": "text", "ty": "String", "required": true },
+        { "name": "checked", "ty": "Bool", "default": false },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "checked", "ty": "Bool" }] },
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["icon"] }
+    },
+    {
+      "name": "RadioMenuFlyoutItem",
+      "doc": "Mutually exclusive radio-group option inside a MenuFlyout.",
+      "properties": [
+        { "name": "text", "ty": "String", "required": true },
+        { "name": "groupName", "ty": "String", "default": "" },
+        { "name": "checked", "ty": "Bool", "default": false },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "change", "params": [{ "name": "checked", "ty": "Bool" }] },
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["icon"] }
+    },
+    {
+      "name": "DropDownButton",
+      "doc": "Button displaying a chevron indicator that opens an attached flyout menu when clicked.",
+      "properties": [
+        { "name": "content", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["flyout"] }
+    },
+    {
+      "name": "SplitButton",
+      "doc": "Dual-part button with a primary action surface and an adjacent chevron that opens a flyout of secondary options.",
+      "properties": [
+        { "name": "content", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["flyout"] }
+    },
+    {
+      "name": "ToggleSplitButton",
+      "doc": "SplitButton whose primary action toggles between checked and unchecked states alongside a flyout chevron.",
+      "properties": [
+        { "name": "content", "ty": "String", "default": "" },
+        { "name": "checked", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "checkedChanged", "params": [{ "name": "checked", "ty": "Bool" }] }
+      ],
+      "slots": { "default": true, "named": ["flyout"] }
+    },
+    {
+      "name": "Flyout",
+      "doc": "Light-dismiss floating surface anchored to a target element for contextual UI or confirmations.",
+      "properties": [
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "placement", "ty": "String", "default": "top" },
+        { "name": "lightDismissOverlayMode", "ty": "String", "default": "auto" },
+        { "name": "shouldConstrainToRootBounds", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "opening", "params": [] },
+        { "name": "opened", "params": [] },
+        { "name": "closing", "params": [] },
+        { "name": "closed", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
       "name": "ContentDialog",
       "doc": "Modal Fluent dialog with primary, secondary, and close actions.",
       "properties": [
         { "name": "title", "ty": "String", "required": true },
+        { "name": "open", "ty": "Bool", "default": false },
         { "name": "primaryButtonText", "ty": "String", "default": "" },
-        { "name": "closeButtonText", "ty": "String", "default": "Close" }
+        { "name": "secondaryButtonText", "ty": "String", "default": "" },
+        { "name": "closeButtonText", "ty": "String", "default": "Close" },
+        { "name": "defaultButton", "ty": "String", "default": "none" },
+        { "name": "isPrimaryButtonEnabled", "ty": "Bool", "default": true },
+        { "name": "isSecondaryButtonEnabled", "ty": "Bool", "default": true },
+        { "name": "fullSizeDesired", "ty": "Bool", "default": false }
       ],
       "events": [
         { "name": "primaryClick", "params": [] },
+        { "name": "secondaryClick", "params": [] },
         { "name": "close", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "InfoBar",
+      "doc": "Inline Fluent status banner (informational, success, warning, error) with optional action and dismiss button.",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "message", "ty": "String", "default": "" },
+        { "name": "severity", "ty": "String", "default": "informational" },
+        { "name": "open", "ty": "Bool", "default": true },
+        { "name": "closable", "ty": "Bool", "default": true },
+        { "name": "isIconVisible", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "close", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["action", "content"] }
+    },
+    {
+      "name": "InfoBadge",
+      "doc": "Compact notification dot, numeric counter, or icon badge for NavigationView items and controls.",
+      "properties": [
+        { "name": "value", "ty": "Int", "default": -1 },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "severity", "ty": "String", "default": "attention" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["icon"] }
+    },
+    {
+      "name": "TeachingTip",
+      "doc": "Semi-persistent Fluent callout for contextual onboarding, tips, and non-blocking notifications with optional tail and hero content.",
+      "properties": [
+        { "name": "title", "ty": "String", "default": "" },
+        { "name": "subtitle", "ty": "String", "default": "" },
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "isLightDismissEnabled", "ty": "Bool", "default": false },
+        { "name": "preferredPlacement", "ty": "String", "default": "auto" },
+        { "name": "actionButtonContent", "ty": "String", "default": "" },
+        { "name": "closeButtonContent", "ty": "String", "default": "" },
+        { "name": "heroContentPlacement", "ty": "String", "default": "auto" },
+        { "name": "tailVisibility", "ty": "String", "default": "auto" }
+      ],
+      "events": [
+        { "name": "actionClick", "params": [] },
+        { "name": "closeClick", "params": [] },
+        { "name": "closed", "params": [{ "name": "reason", "ty": "String" }] }
+      ],
+      "slots": { "default": true, "named": ["icon", "heroContent"] }
+    },
+    {
+      "name": "ToolTip",
+      "doc": "Floating informational popup displayed on pointer hover or keyboard focus over an element.",
+      "properties": [
+        { "name": "content", "ty": "String", "default": "" },
+        { "name": "open", "ty": "Bool", "default": false },
+        { "name": "placement", "ty": "String", "default": "top" },
+        { "name": "horizontalOffset", "ty": "Float", "default": 0.0 },
+        { "name": "verticalOffset", "ty": "Float", "default": 0.0 }
+      ],
+      "events": [
+        { "name": "opened", "params": [] },
+        { "name": "closed", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "ProgressBar",
+      "doc": "Horizontal Fluent progress indicator supporting determinate percentage, indeterminate animation, paused, and error states.",
+      "properties": [
+        { "name": "value", "ty": "Float", "default": 0.0 },
+        { "name": "minimum", "ty": "Float", "default": 0.0 },
+        { "name": "maximum", "ty": "Float", "default": 100.0 },
+        { "name": "isIndeterminate", "ty": "Bool", "default": false },
+        { "name": "showPaused", "ty": "Bool", "default": false },
+        { "name": "showError", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "ProgressRing",
+      "doc": "Circular Fluent progress indicator supporting indeterminate spinner and determinate ring modes.",
+      "properties": [
+        { "name": "isActive", "ty": "Bool", "default": true },
+        { "name": "isIndeterminate", "ty": "Bool", "default": true },
+        { "name": "value", "ty": "Float", "default": 0.0 },
+        { "name": "minimum", "ty": "Float", "default": 0.0 },
+        { "name": "maximum", "ty": "Float", "default": 100.0 }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "NumberBox",
+      "doc": "Fluent numeric input supporting inline arithmetic expressions, spin buttons, and range clamping.",
+      "properties": [
+        { "name": "header", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "" },
+        { "name": "value", "ty": "Float", "default": 0.0 },
+        { "name": "minimum", "ty": "Float", "default": -1000000000.0 },
+        { "name": "maximum", "ty": "Float", "default": 1000000000.0 },
+        { "name": "smallChange", "ty": "Float", "default": 1.0 },
+        { "name": "largeChange", "ty": "Float", "default": 10.0 },
+        { "name": "spinButtonPlacementMode", "ty": "String", "default": "hidden" },
+        { "name": "acceptsExpression", "ty": "Bool", "default": false },
+        { "name": "isWrapEnabled", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "valueChanged", "params": [{ "name": "oldValue", "ty": "Float" }, { "name": "newValue", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": ["header", "description"] }
+    },
+    {
+      "name": "AutoSuggestBox",
+      "doc": "Search and text input control with live dropdown suggestion list and query submission.",
+      "properties": [
+        { "name": "header", "ty": "String", "default": "" },
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "" },
+        { "name": "queryIcon", "ty": "String", "default": "" },
+        { "name": "items", "ty": "List(String)", "default": [] },
+        { "name": "isSuggestionListOpen", "ty": "Bool", "default": false },
+        { "name": "autoMaximizeSuggestionArea", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "textChanged", "params": [{ "name": "text", "ty": "String" }, { "name": "reason", "ty": "String" }] },
+        { "name": "suggestionChosen", "params": [{ "name": "item", "ty": "String" }] },
+        { "name": "querySubmitted", "params": [{ "name": "queryText", "ty": "String" }, { "name": "chosenSuggestion", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["header", "queryIcon", "description"] }
+    },
+    {
+      "name": "PasswordBox",
+      "doc": "Secure Fluent password entry field with configurable mask character and reveal button.",
+      "properties": [
+        { "name": "header", "ty": "String", "default": "" },
+        { "name": "password", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "" },
+        { "name": "passwordChar", "ty": "String", "default": "●" },
+        { "name": "passwordRevealMode", "ty": "String", "default": "peek" },
+        { "name": "maxLength", "ty": "Int", "default": 0 },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "passwordChanged", "params": [{ "name": "password", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["header", "description"] }
+    },
+    {
+      "name": "RichEditBox",
+      "doc": "Multi-line rich text editor supporting formatted text, selection, and spell checking.",
+      "properties": [
+        { "name": "header", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "" },
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "isReadOnly", "ty": "Bool", "default": false },
+        { "name": "acceptsReturn", "ty": "Bool", "default": true },
+        { "name": "isSpellCheckEnabled", "ty": "Bool", "default": true },
+        { "name": "isColorFontEnabled", "ty": "Bool", "default": true },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "textChanged", "params": [{ "name": "text", "ty": "String" }] },
+        { "name": "selectionChanged", "params": [{ "name": "start", "ty": "Int" }, { "name": "length", "ty": "Int" }] }
+      ],
+      "slots": { "default": false, "named": ["header", "description"] }
+    },
+    {
+      "name": "Slider",
+      "doc": "Fluent range slider for selecting a numeric value along a horizontal or vertical track.",
+      "properties": [
+        { "name": "header", "ty": "String", "default": "" },
+        { "name": "value", "ty": "Float", "default": 0.0 },
+        { "name": "minimum", "ty": "Float", "default": 0.0 },
+        { "name": "maximum", "ty": "Float", "default": 100.0 },
+        { "name": "stepFrequency", "ty": "Float", "default": 1.0 },
+        { "name": "tickFrequency", "ty": "Float", "default": 0.0 },
+        { "name": "tickPlacement", "ty": "String", "default": "none" },
+        { "name": "orientation", "ty": "String", "default": "horizontal" },
+        { "name": "snapsTo", "ty": "String", "default": "stepValues" },
+        { "name": "isThumbToolTipEnabled", "ty": "Bool", "default": true },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "valueChanged", "params": [{ "name": "oldValue", "ty": "Float" }, { "name": "newValue", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": ["header"] }
+    },
+    {
+      "name": "RatingControl",
+      "doc": "Interactive star rating input and display control supporting clearable and half-star precision.",
+      "properties": [
+        { "name": "value", "ty": "Float", "default": -1.0 },
+        { "name": "placeholderValue", "ty": "Float", "default": -1.0 },
+        { "name": "maxRating", "ty": "Int", "default": 5 },
+        { "name": "caption", "ty": "String", "default": "" },
+        { "name": "isClearEnabled", "ty": "Bool", "default": true },
+        { "name": "isReadOnly", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "valueChanged", "params": [{ "name": "value", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "RadioButtons",
+      "doc": "WinUI 3 grouped container that arranges mutually exclusive radio options in columns with a shared header.",
+      "properties": [
+        { "name": "header", "ty": "String", "default": "" },
+        { "name": "selectedIndex", "ty": "Int", "default": -1 },
+        { "name": "maxColumns", "ty": "Int", "default": 1 },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "selectionChanged", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": ["header"] }
+    },
+    {
+      "name": "RadioButton",
+      "doc": "Single mutually exclusive option button belonging to a named radio group.",
+      "properties": [
+        { "name": "content", "ty": "String", "default": "" },
+        { "name": "groupName", "ty": "String", "default": "" },
+        { "name": "checked", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "checked", "params": [] },
+        { "name": "unchecked", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "ComboBox",
+      "doc": "Fluent dropdown selection box with optional editable text entry, header, and placeholder.",
+      "properties": [
+        { "name": "header", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "" },
+        { "name": "selectedIndex", "ty": "Int", "default": -1 },
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "isEditable", "ty": "Bool", "default": false },
+        { "name": "isDropDownOpen", "ty": "Bool", "default": false },
+        { "name": "maxDropDownHeight", "ty": "Float", "default": 504.0 },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "selectionChanged", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "textSubmitted", "params": [{ "name": "text", "ty": "String" }] },
+        { "name": "dropDownOpened", "params": [] },
+        { "name": "dropDownClosed", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["header", "description"] }
+    },
+    {
+      "name": "DatePicker",
+      "doc": "Wheel-style Fluent date selector with configurable day, month, and year columns.",
+      "properties": [
+        { "name": "header", "ty": "String", "default": "" },
+        { "name": "selectedDate", "ty": "String", "default": "" },
+        { "name": "minYear", "ty": "Int", "default": 1920 },
+        { "name": "maxYear", "ty": "Int", "default": 2120 },
+        { "name": "dayVisible", "ty": "Bool", "default": true },
+        { "name": "monthVisible", "ty": "Bool", "default": true },
+        { "name": "yearVisible", "ty": "Bool", "default": true },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "selectedDateChanged", "params": [{ "name": "date", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["header"] }
+    },
+    {
+      "name": "CalendarDatePicker",
+      "doc": "Compact text-box date picker that opens a full CalendarView flyout for date selection.",
+      "properties": [
+        { "name": "header", "ty": "String", "default": "" },
+        { "name": "placeholder", "ty": "String", "default": "Pick a date" },
+        { "name": "date", "ty": "String", "default": "" },
+        { "name": "minDate", "ty": "String", "default": "" },
+        { "name": "maxDate", "ty": "String", "default": "" },
+        { "name": "isCalendarOpen", "ty": "Bool", "default": false },
+        { "name": "isTodayHighlighted", "ty": "Bool", "default": true },
+        { "name": "firstDayOfWeek", "ty": "String", "default": "sunday" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "dateChanged", "params": [{ "name": "date", "ty": "String" }] },
+        { "name": "opened", "params": [] },
+        { "name": "closed", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["header", "description"] }
+    },
+    {
+      "name": "CalendarView",
+      "doc": "Inline interactive month, year, and decade calendar supporting single or multiple date selection.",
+      "properties": [
+        { "name": "selectionMode", "ty": "String", "default": "single" },
+        { "name": "displayMode", "ty": "String", "default": "month" },
+        { "name": "minDate", "ty": "String", "default": "" },
+        { "name": "maxDate", "ty": "String", "default": "" },
+        { "name": "isTodayHighlighted", "ty": "Bool", "default": true },
+        { "name": "isOutOfScopeEnabled", "ty": "Bool", "default": true },
+        { "name": "firstDayOfWeek", "ty": "String", "default": "sunday" },
+        { "name": "numberOfWeeksInView", "ty": "Int", "default": 6 }
+      ],
+      "events": [
+        { "name": "selectedDatesChanged", "params": [{ "name": "addedDates", "ty": "List(String)" }, { "name": "removedDates", "ty": "List(String)" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "TimePicker",
+      "doc": "Wheel-style Fluent time selector with 12-hour or 24-hour clock format and minute increments.",
+      "properties": [
+        { "name": "header", "ty": "String", "default": "" },
+        { "name": "selectedTime", "ty": "String", "default": "" },
+        { "name": "clockIdentifier", "ty": "String", "default": "12HourClock" },
+        { "name": "minuteIncrement", "ty": "Int", "default": 1 },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "selectedTimeChanged", "params": [{ "name": "time", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["header"] }
+    },
+    {
+      "name": "ColorPicker",
+      "doc": "Full Fluent color spectrum, HSV/RGB channel inputs, hex field, and optional alpha slider.",
+      "properties": [
+        { "name": "color", "ty": "String", "default": "#FFFFFFFF" },
+        { "name": "colorSpectrumShape", "ty": "String", "default": "box" },
+        { "name": "isAlphaEnabled", "ty": "Bool", "default": false },
+        { "name": "isAlphaSliderVisible", "ty": "Bool", "default": true },
+        { "name": "isAlphaTextInputVisible", "ty": "Bool", "default": true },
+        { "name": "isColorSpectrumVisible", "ty": "Bool", "default": true },
+        { "name": "isColorSliderVisible", "ty": "Bool", "default": true },
+        { "name": "isColorChannelTextInputVisible", "ty": "Bool", "default": true },
+        { "name": "isHexInputVisible", "ty": "Bool", "default": true },
+        { "name": "isMoreButtonVisible", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "colorChanged", "params": [{ "name": "oldColor", "ty": "String" }, { "name": "newColor", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "ToggleButton",
+      "doc": "Button that retains its pressed or checked state when clicked, with optional indeterminate third state.",
+      "properties": [
+        { "name": "content", "ty": "String", "default": "" },
+        { "name": "checked", "ty": "Bool", "default": false },
+        { "name": "isThreeState", "ty": "Bool", "default": false },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "checked", "params": [] },
+        { "name": "unchecked", "params": [] },
+        { "name": "indeterminate", "params": [] },
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "HyperlinkButton",
+      "doc": "Fluent button styled as an inline hyperlink for navigating to a URI or invoking an in-app action.",
+      "properties": [
+        { "name": "content", "ty": "String", "default": "" },
+        { "name": "navigateUri", "ty": "String", "default": "" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "RepeatButton",
+      "doc": "Button that raises repeated click events continuously while pressed and held.",
+      "properties": [
+        { "name": "content", "ty": "String", "default": "" },
+        { "name": "delay", "ty": "Int", "default": 250 },
+        { "name": "interval", "ty": "Int", "default": 33 },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "click", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "ListView",
+      "doc": "Virtualized vertical list control with single, multiple, or extended selection, headers, drag-and-drop, and item click support.",
+      "properties": [
+        { "name": "selectionMode", "ty": "String", "default": "single" },
+        { "name": "selectedIndex", "ty": "Int", "default": -1 },
+        { "name": "isItemClickEnabled", "ty": "Bool", "default": false },
+        { "name": "canReorderItems", "ty": "Bool", "default": false },
+        { "name": "canDragItems", "ty": "Bool", "default": false },
+        { "name": "allowDrop", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "selectionChanged", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "itemClick", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": ["header", "footer"] }
+    },
+    {
+      "name": "GridView",
+      "doc": "Virtualized multi-column tile grid with selection, headers, and item click support.",
+      "properties": [
+        { "name": "selectionMode", "ty": "String", "default": "single" },
+        { "name": "selectedIndex", "ty": "Int", "default": -1 },
+        { "name": "isItemClickEnabled", "ty": "Bool", "default": false },
+        { "name": "canReorderItems", "ty": "Bool", "default": false },
+        { "name": "canDragItems", "ty": "Bool", "default": false },
+        { "name": "allowDrop", "ty": "Bool", "default": false }
+      ],
+      "events": [
+        { "name": "selectionChanged", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "itemClick", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": ["header", "footer"] }
+    },
+    {
+      "name": "TreeView",
+      "doc": "Hierarchical collapsible tree control supporting nested nodes, selection, and drag-and-drop reordering.",
+      "properties": [
+        { "name": "selectionMode", "ty": "String", "default": "single" },
+        { "name": "canReorderItems", "ty": "Bool", "default": true },
+        { "name": "canDragItems", "ty": "Bool", "default": true },
+        { "name": "allowDrop", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "itemInvoked", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "expanding", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "collapsed", "params": [{ "name": "id", "ty": "String" }] },
+        { "name": "selectionChanged", "params": [{ "name": "ids", "ty": "List(String)" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "TreeViewItem",
+      "doc": "Expandable node inside a TreeView containing content and nested child TreeViewItems.",
+      "properties": [
+        { "name": "id", "ty": "String", "default": "" },
+        { "name": "content", "ty": "String", "default": "" },
+        { "name": "isExpanded", "ty": "Bool", "default": false },
+        { "name": "hasUnrealizedChildren", "ty": "Bool", "default": false },
+        { "name": "isSelected", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["children"] }
+    },
+    {
+      "name": "ItemsRepeater",
+      "doc": "High-performance virtualizing data repeater panel with pluggable stack, uniform grid, or lined flow layouts.",
+      "properties": [
+        { "name": "layout", "ty": "String", "default": "stack" },
+        { "name": "orientation", "ty": "String", "default": "vertical" },
+        { "name": "spacing", "ty": "Float", "default": 0.0 },
+        { "name": "horizontalCacheLength", "ty": "Float", "default": 2.0 },
+        { "name": "verticalCacheLength", "ty": "Float", "default": 2.0 }
+      ],
+      "events": [
+        { "name": "elementPrepared", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "elementClearing", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "ItemsView",
+      "doc": "Modern WinUI 3 virtualized collection view combining ItemsRepeater layouts with built-in ScrollView, selection, and item invocation.",
+      "properties": [
+        { "name": "layout", "ty": "String", "default": "stack" },
+        { "name": "selectionMode", "ty": "String", "default": "single" },
+        { "name": "isItemInvokedEnabled", "ty": "Bool", "default": false },
+        { "name": "selectedIndex", "ty": "Int", "default": -1 }
+      ],
+      "events": [
+        { "name": "selectionChanged", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "itemInvoked", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "FlipView",
+      "doc": "One-item-at-a-time paged gallery view with touch swipe, navigation buttons, and keyboard arrows.",
+      "properties": [
+        { "name": "selectedIndex", "ty": "Int", "default": 0 },
+        { "name": "useTouchAnimationsForAllNavigation", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "selectionChanged", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Expander",
+      "doc": "Collapsible Fluent disclosure panel with an always-visible header and animated expandable content region.",
+      "properties": [
+        { "name": "header", "ty": "String", "default": "" },
+        { "name": "isExpanded", "ty": "Bool", "default": false },
+        { "name": "expandDirection", "ty": "String", "default": "down" },
+        { "name": "enabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "expanding", "params": [] },
+        { "name": "collapsed", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["header"] }
+    },
+    {
+      "name": "VariableSizedWrapGrid",
+      "doc": "Grid layout panel whose tiles can span variable numbers of rows and columns and wrap automatically.",
+      "properties": [
+        { "name": "orientation", "ty": "String", "default": "vertical" },
+        { "name": "itemWidth", "ty": "Float", "default": 100.0 },
+        { "name": "itemHeight", "ty": "Float", "default": 100.0 },
+        { "name": "maximumRowsOrColumns", "ty": "Int", "default": -1 },
+        { "name": "horizontalChildrenAlignment", "ty": "String", "default": "left" },
+        { "name": "verticalChildrenAlignment", "ty": "String", "default": "top" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Viewbox",
+      "doc": "Scaling container that stretches or fits its single child element to the available dimensions.",
+      "properties": [
+        { "name": "stretch", "ty": "String", "default": "uniform" },
+        { "name": "stretchDirection", "ty": "String", "default": "both" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "RefreshContainer",
+      "doc": "Pull-to-refresh container wrapping scrollable content with a native Fluent refresh visualizer.",
+      "properties": [
+        { "name": "pullDirection", "ty": "String", "default": "topToBottom" }
+      ],
+      "events": [
+        { "name": "refreshRequested", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "SwipeControl",
+      "doc": "Touch-friendly container revealing directional swipe action items when swiped across.",
+      "properties": [],
+      "events": [],
+      "slots": { "default": true, "named": ["leftItems", "rightItems", "topItems", "bottomItems"] }
+    },
+    {
+      "name": "SwipeItem",
+      "doc": "Individual directional swipe command hosted inside a SwipeControl slot.",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "icon", "ty": "String", "default": "" },
+        { "name": "behaviorOnInvoked", "ty": "String", "default": "auto" }
+      ],
+      "events": [
+        { "name": "invoked", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["icon"] }
+    },
+    {
+      "name": "TwoPaneView",
+      "doc": "Adaptive dual-pane layout container that adjusts pane arrangement based on window width and height.",
+      "properties": [
+        { "name": "panePriority", "ty": "String", "default": "pane1" },
+        { "name": "tallModeConfiguration", "ty": "String", "default": "topBottom" },
+        { "name": "wideModeConfiguration", "ty": "String", "default": "leftRight" },
+        { "name": "minWideModeWidth", "ty": "Float", "default": 641.0 },
+        { "name": "minTallModeHeight", "ty": "Float", "default": 641.0 }
+      ],
+      "events": [
+        { "name": "modeChanged", "params": [{ "name": "mode", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["pane1", "pane2"] }
+    },
+    {
+      "name": "ParallaxView",
+      "doc": "Scroll-linked parallax container translating background content at a configurable ratio relative to a scroll source.",
+      "properties": [
+        { "name": "horizontalShift", "ty": "Float", "default": 0.0 },
+        { "name": "verticalShift", "ty": "Float", "default": 0.0 },
+        { "name": "horizontalSourceStartOffset", "ty": "Float", "default": 0.0 },
+        { "name": "verticalSourceStartOffset", "ty": "Float", "default": 0.0 },
+        { "name": "isHorizontalShiftClamped", "ty": "Bool", "default": true },
+        { "name": "isVerticalShiftClamped", "ty": "Bool", "default": true }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "SemanticZoom",
+      "doc": "Zoomable collection container enabling switching between zoomed-in detail and zoomed-out group overview views.",
+      "properties": [
+        { "name": "isZoomedInViewActive", "ty": "Bool", "default": true },
+        { "name": "canChangeViews", "ty": "Bool", "default": true },
+        { "name": "isZoomOutButtonEnabled", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "viewChangeStarted", "params": [{ "name": "isZoomedInView", "ty": "Bool" }] },
+        { "name": "viewChangeCompleted", "params": [{ "name": "isZoomedInView", "ty": "Bool" }] }
+      ],
+      "slots": { "default": false, "named": ["zoomedInView", "zoomedOutView"] }
+    },
+    {
+      "name": "AnnotatedScrollBar",
+      "doc": "WinUI 3 vertical scrollbar with interactive section labels and a hover detail tooltip for large collections.",
+      "properties": [
+        { "name": "smallChange", "ty": "Float", "default": 1.0 }
+      ],
+      "events": [
+        { "name": "scrolling", "params": [{ "name": "scrollOffset", "ty": "Float" }, { "name": "kind", "ty": "String" }] },
+        { "name": "detailLabelRequested", "params": [{ "name": "scrollOffset", "ty": "Float" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Image",
+      "doc": "Displays bitmap or vector image assets with configurable stretch scaling.",
+      "properties": [
+        { "name": "source", "ty": "String", "required": true },
+        { "name": "stretch", "ty": "String", "default": "uniform" }
+      ],
+      "events": [
+        { "name": "imageOpened", "params": [] },
+        { "name": "imageFailed", "params": [{ "name": "errorMessage", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "PersonPicture",
+      "doc": "Circular Fluent user avatar displaying a profile photo, initials, or silhouette with an optional status badge.",
+      "properties": [
+        { "name": "displayName", "ty": "String", "default": "" },
+        { "name": "initials", "ty": "String", "default": "" },
+        { "name": "profilePicture", "ty": "String", "default": "" },
+        { "name": "preferSmallImage", "ty": "Bool", "default": false },
+        { "name": "isGroup", "ty": "Bool", "default": false },
+        { "name": "badgeNumber", "ty": "Int", "default": 0 },
+        { "name": "badgeGlyph", "ty": "String", "default": "" },
+        { "name": "badgeText", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "SymbolIcon",
+      "doc": "Fluent UI glyph icon selected by built-in WinUI Symbol enumeration name.",
+      "properties": [
+        { "name": "symbol", "ty": "String", "required": true }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "FontIcon",
+      "doc": "Icon rendered from a Unicode glyph in Segoe Fluent Icons or a specified font family.",
+      "properties": [
+        { "name": "glyph", "ty": "String", "required": true },
+        { "name": "fontFamily", "ty": "String", "default": "Segoe Fluent Icons" },
+        { "name": "fontSize", "ty": "Float", "default": 16.0 },
+        { "name": "mirroredWhenRightToLeft", "ty": "Bool", "default": false }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "PathIcon",
+      "doc": "Vector icon defined by XAML path geometry markup data.",
+      "properties": [
+        { "name": "data", "ty": "String", "required": true }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "BitmapIcon",
+      "doc": "Icon rendered from a bitmap URI, optionally tinted as a monochrome mask.",
+      "properties": [
+        { "name": "uriSource", "ty": "String", "required": true },
+        { "name": "showAsMonochrome", "ty": "Bool", "default": true }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "AnimatedIcon",
+      "doc": "State-driven Lottie-backed Fluent icon that animates smoothly on pointer and control state transitions.",
+      "properties": [
+        { "name": "source", "ty": "String", "required": true },
+        { "name": "state", "ty": "String", "default": "Normal" },
+        { "name": "fallbackIcon", "ty": "String", "default": "" }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["fallbackIcon"] }
+    },
+    {
+      "name": "AnimatedVisualPlayer",
+      "doc": "Hardware-accelerated Lottie and Composition animated vector visual player.",
+      "properties": [
+        { "name": "source", "ty": "String", "required": true },
+        { "name": "autoPlay", "ty": "Bool", "default": true },
+        { "name": "playbackRate", "ty": "Float", "default": 1.0 },
+        { "name": "stretch", "ty": "String", "default": "uniform" },
+        { "name": "fromProgress", "ty": "Float", "default": 0.0 },
+        { "name": "toProgress", "ty": "Float", "default": 1.0 },
+        { "name": "looping", "ty": "Bool", "default": true }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": ["fallbackContent"] }
+    },
+    {
+      "name": "MediaPlayerElement",
+      "doc": "Native WinUI 3 audio and video playback surface with built-in Fluent transport controls.",
+      "properties": [
+        { "name": "source", "ty": "String", "default": "" },
+        { "name": "posterSource", "ty": "String", "default": "" },
+        { "name": "autoPlay", "ty": "Bool", "default": false },
+        { "name": "areTransportControlsEnabled", "ty": "Bool", "default": true },
+        { "name": "isFullWindow", "ty": "Bool", "default": false },
+        { "name": "stretch", "ty": "String", "default": "uniform" }
+      ],
+      "events": [
+        { "name": "mediaOpened", "params": [] },
+        { "name": "mediaEnded", "params": [] },
+        { "name": "mediaFailed", "params": [{ "name": "errorMessage", "ty": "String" }] }
+      ],
+      "slots": { "default": false, "named": ["transportControls"] }
+    },
+    {
+      "name": "WebView2",
+      "doc": "Embedded Chromium-based Microsoft Edge WebView2 browser control.",
+      "properties": [
+        { "name": "source", "ty": "String", "default": "" },
+        { "name": "html", "ty": "String", "default": "" },
+        { "name": "defaultBackgroundColor", "ty": "String", "default": "#FFFFFFFF" }
+      ],
+      "events": [
+        { "name": "navigationStarting", "params": [{ "name": "uri", "ty": "String" }] },
+        { "name": "navigationCompleted", "params": [{ "name": "isSuccess", "ty": "Bool" }] },
+        { "name": "webMessageReceived", "params": [{ "name": "message", "ty": "String" }] },
+        { "name": "coreWebView2Initialized", "params": [] }
+      ],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "SwapChainPanel",
+      "doc": "DirectX IDXGISwapChain hosting surface for high-frame-rate 3D, GPU, and custom rendering backed by a host Handle.",
+      "properties": [
+        { "name": "surface", "ty": "Handle", "required": true },
+        { "name": "compositionScaleX", "ty": "Float", "default": 1.0 },
+        { "name": "compositionScaleY", "ty": "Float", "default": 1.0 }
+      ],
+      "events": [
+        { "name": "compositionScaleChanged", "params": [{ "name": "scaleX", "ty": "Float" }, { "name": "scaleY", "ty": "Float" }] },
+        { "name": "sizeChanged", "params": [{ "name": "width", "ty": "Float" }, { "name": "height", "ty": "Float" }] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "Canvas",
+      "doc": "Absolute coordinate positioning panel placing child elements at explicit left, top, and z-index offsets.",
+      "properties": [],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "RichTextBlock",
+      "doc": "Read-only rich typography display supporting inline formatting, selection, hyperlinks, and multi-column overflow.",
+      "properties": [
+        { "name": "text", "ty": "String", "default": "" },
+        { "name": "isTextSelectionEnabled", "ty": "Bool", "default": true },
+        { "name": "maxLines", "ty": "Int", "default": 0 },
+        { "name": "textWrapping", "ty": "String", "default": "wrap" },
+        { "name": "textTrimming", "ty": "String", "default": "none" }
+      ],
+      "events": [
+        { "name": "selectionChanged", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "MapControl",
+      "doc": "Native WinUI 3 interactive map view powered by Azure Maps with zoom, center coordinates, and interactive layers.",
+      "properties": [
+        { "name": "mapServiceToken", "ty": "String", "default": "" },
+        { "name": "centerLatitude", "ty": "Float", "default": 0.0 },
+        { "name": "centerLongitude", "ty": "Float", "default": 0.0 },
+        { "name": "zoomLevel", "ty": "Float", "default": 1.0 },
+        { "name": "interactiveControlsVisible", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "mapElementClick", "params": [{ "name": "latitude", "ty": "Float" }, { "name": "longitude", "ty": "Float" }] }
       ],
       "slots": { "default": true, "named": [] }
     }
