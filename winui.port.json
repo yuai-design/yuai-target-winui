@@ -1,0 +1,36 @@
+{
+  "name": "winui",
+  "form": "desktop",
+  "capabilities": ["hover", "pointer", "rich_layout", "mica", "acrylic", "native_tooltips", "keybindings", "fluent"],
+  "primitives": [
+    "Box", "Column", "Row", "Spacer", "Heading", "Text", "Span", "Code",
+    "Link", "Button", "Input", "Select", "Option", "Checkbox", "Toggle",
+    "Form", "List", "Item", "Layer", "Host", "ScrollView"
+  ],
+  "widgets": [
+    "NavigationView",
+    "CommandBar",
+    "InfoBar",
+    "TabView",
+    "ContentDialog",
+    "TeachingTip",
+    "DataGrid",
+    "SwapChainPanel"
+  ],
+  "styles": [
+    "padding", "margin", "gap", "border", "corner-radius", "border-radius",
+    "color", "background", "font-family", "font-weight", "font-size", "line-height",
+    "text-align", "text-decoration", "white-space", "text-overflow",
+    "display", "flex-direction", "flex-grow", "flex-shrink",
+    "align-items", "justify-content", "overflow", "width", "height",
+    "min-width", "min-height", "max-width", "max-height",
+    "opacity", "cursor", "backdrop-blur", "elevation", "z-index"
+  ],
+  "events": [
+    "click", "double-click", "right-click", "input", "change", "submit",
+    "focus", "blur", "key", "keydown", "hover", "wheel"
+  ],
+  "normalizes": {
+    "border-radius": "corner-radius"
+  }
+}

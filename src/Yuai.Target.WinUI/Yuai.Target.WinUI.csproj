@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>Yuai.Target.WinUI</RootNamespace>
+    <AssemblyName>Yuai.Target.WinUI</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWinUI>true</UseWinUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <Description>WinUI 3 (Windows App SDK / Fluent Design) target driver and port manifest for Yuai.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.6.241114003" />
+    <ProjectReference Include="../../yuai-source-dotnet/src/Yuai.Source/Yuai.Source.csproj" />
+  </ItemGroup>
+</Project>
