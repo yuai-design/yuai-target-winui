@@ -16,6 +16,74 @@
     "TeachingTip",
     "SwapChainPanel"
   ],
+  "components": [
+    {
+      "name": "NavigationView",
+      "doc": "WinUI 3 Fluent navigation shell with collapsible pane and content frame.",
+      "properties": [
+        { "name": "paneTitle", "ty": "String", "default": "" },
+        { "name": "paneOpen", "ty": "Bool", "default": true },
+        { "name": "paneDisplayMode", "ty": "String", "default": "auto" }
+      ],
+      "events": [
+        { "name": "itemInvoked", "params": [{ "name": "tag", "ty": "String" }] },
+        { "name": "backRequested", "params": [] }
+      ],
+      "slots": { "default": true, "named": ["menuItems", "footerMenuItems", "header"] }
+    },
+    {
+      "name": "CommandBar",
+      "doc": "Fluent top/bottom toolbar with primary and overflow commands.",
+      "properties": [
+        { "name": "defaultLabelPosition", "ty": "String", "default": "right" }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": ["primaryCommands", "secondaryCommands"] }
+    },
+    {
+      "name": "InfoBar",
+      "doc": "Inline Fluent status banner (informational, success, warning, error).",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "message", "ty": "String", "default": "" },
+        { "name": "severity", "ty": "String", "default": "informational" },
+        { "name": "open", "ty": "Bool", "default": true },
+        { "name": "closable", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "close", "params": [] }
+      ],
+      "slots": { "default": false, "named": ["action"] }
+    },
+    {
+      "name": "TabView",
+      "doc": "Fluent multi-document tab strip with add/close support.",
+      "properties": [
+        { "name": "selectedIndex", "ty": "Int", "default": 0 },
+        { "name": "addTabVisible", "ty": "Bool", "default": true }
+      ],
+      "events": [
+        { "name": "select", "params": [{ "name": "index", "ty": "Int" }] },
+        { "name": "addTab", "params": [] },
+        { "name": "closeTab", "params": [{ "name": "index", "ty": "Int" }] }
+      ],
+      "slots": { "default": true, "named": ["stripHeader", "stripFooter"] }
+    },
+    {
+      "name": "ContentDialog",
+      "doc": "Modal Fluent dialog with primary, secondary, and close actions.",
+      "properties": [
+        { "name": "title", "ty": "String", "required": true },
+        { "name": "primaryButtonText", "ty": "String", "default": "" },
+        { "name": "closeButtonText", "ty": "String", "default": "Close" }
+      ],
+      "events": [
+        { "name": "primaryClick", "params": [] },
+        { "name": "close", "params": [] }
+      ],
+      "slots": { "default": true, "named": [] }
+    }
+  ],
   "styles": [
     "padding", "padding-top", "padding-right", "padding-bottom", "padding-left",
     "margin", "margin-top", "margin-right", "margin-bottom", "margin-left",
