@@ -1,5 +1,5 @@
 {
-  "version": 11,
+  "version": 13,
   "entry": "std::Box",
   "targets": [],
   "requires": {
@@ -113,19 +113,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -415,19 +402,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -672,19 +646,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -923,19 +884,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -1208,19 +1156,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -1459,19 +1394,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -1757,19 +1679,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -2086,19 +1995,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -2336,19 +2232,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -2642,19 +2525,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -3014,19 +2884,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -3342,19 +3199,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -3582,19 +3426,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -3776,19 +3607,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -4045,19 +3863,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -4345,19 +4150,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -4614,19 +4406,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -4849,19 +4628,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -5119,19 +4885,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -5357,19 +5110,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -5643,19 +5383,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -5886,19 +5613,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -6158,19 +5872,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -6480,19 +6181,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -6748,19 +6436,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -7030,19 +6705,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -7337,19 +6999,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -7651,19 +7300,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -7905,19 +7541,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -8077,19 +7700,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -8311,19 +7921,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -8531,19 +8128,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -8807,19 +8391,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -9031,19 +8602,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -9227,19 +8785,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -9436,19 +8981,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -9696,19 +9228,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -9977,19 +9496,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -10268,19 +9774,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -10500,19 +9993,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -10826,19 +10306,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -11064,19 +10531,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -11250,19 +10704,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -11430,19 +10871,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -11629,19 +11057,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -11841,19 +11256,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -12113,19 +11515,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -12355,19 +11744,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -12558,19 +11934,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -12813,19 +12176,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -13085,19 +12435,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -13351,19 +12688,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -13603,19 +12927,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -13839,19 +13150,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -14094,19 +13392,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -14368,19 +13653,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -14652,19 +13924,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -14916,19 +14175,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -15203,19 +14449,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -15576,19 +14809,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -15888,19 +15108,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -16225,19 +15432,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -16593,19 +15787,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -16935,19 +16116,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -17361,19 +16529,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -17710,19 +16865,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -18081,19 +17223,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -18439,19 +17568,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -18787,19 +17903,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -19116,19 +18219,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -19397,19 +18487,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -19768,19 +18845,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -20078,19 +19142,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -20458,19 +19509,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -20800,19 +19838,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -21184,19 +20209,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -21468,19 +20480,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -21768,19 +20767,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -22087,19 +21073,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -22493,19 +21466,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -22845,19 +21805,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -23159,19 +22106,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -23467,19 +22401,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -23726,19 +22647,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -23979,19 +22887,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -24268,19 +23163,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -24540,19 +23422,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -24859,19 +23728,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -25105,19 +23961,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -25420,19 +24263,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -25634,19 +24464,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -25833,19 +24650,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -26078,19 +24882,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -26346,19 +25137,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -26599,19 +25377,6 @@
               {
                 "PushConst": {
                   "Bool": true
-                }
-              }
-            ]
-          }
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
                 }
               }
             ]
@@ -26889,19 +25654,6 @@
           }
         },
         {
-          "name": "visibility",
-          "ty": "String",
-          "default": {
-            "ops": [
-              {
-                "PushConst": {
-                  "String": "visible"
-                }
-              }
-            ]
-          }
-        },
-        {
           "name": "is-tab-stop",
           "ty": "Bool",
           "default": {
@@ -27110,13 +25862,6 @@
           "ty": "Bool",
           "required": false,
           "default": true,
-          "doc": null
-        },
-        {
-          "name": "visibility",
-          "ty": "String",
-          "required": false,
-          "default": "visible",
           "doc": null
         },
         {

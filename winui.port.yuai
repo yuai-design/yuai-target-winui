@@ -10,7 +10,6 @@ port winui {
   global property name: String = null
   global property tag: String = null
   global property is-enabled: Bool = true
-  global property visibility: String = "visible"
   global property is-tab-stop: Bool = null
   global property tab-index: Int = null
 
