@@ -43,7 +43,7 @@ public sealed class YuaiRootView : UserControl
         _rootPanel = new StackPanel
         {
             Orientation = Orientation.Vertical,
-            Spacing = 8
+            Spacing = 0
         };
         Content = _rootPanel;
         Loaded += (_, _) => _host.SnapshotChanged += OnSnapshotChanged;
@@ -82,7 +82,7 @@ public sealed class YuaiRootView : UserControl
     {
         if (node.IsText)
         {
-            return new TextBlock { Text = node.Text ?? "", TextWrapping = TextWrapping.Wrap };
+            return new TextBlock { Text = node.Text ?? "" };
         }
 
         var tag = node.Tag ?? "Box";
@@ -96,13 +96,13 @@ public sealed class YuaiRootView : UserControl
         var nodeId = node.Id;
         FrameworkElement el = tag switch
         {
-            "Heading" or "h1" or "h2" or "h3" => CreateTextBlock(node.InlineText(), style, defaultSize: 22, defaultBold: true, isCode: false),
-            "Text" or "p" or "Span" or "span" or "Code" or "code" => CreateTextBlock(node.InlineText(), style, defaultSize: 14, defaultBold: false, isCode: tag is "Code" or "code"),
+            "Heading" or "h1" or "h2" or "h3" => CreateTextBlock(node.InlineText(), style, isCode: false),
+            "Text" or "p" or "Span" or "span" or "Code" or "code" => CreateTextBlock(node.InlineText(), style, isCode: tag is "Code" or "code"),
             "Button" or "button" => CreateButton(nodeId, node),
             "Input" or "input" => CreateTextBox(nodeId, node),
             "Checkbox" => CreateCheckBox(nodeId, node),
             "Toggle" => CreateToggleSwitch(nodeId, node),
-            "Spacer" => new Border { MinWidth = 8, MinHeight = 8 },
+            "Spacer" => new Border(),
             "Row" => CreatePanel(snapshot, node, style, Orientation.Horizontal),
             "Item" or "li" => CreateItem(snapshot, node, style),
             _ => CreatePanel(snapshot, node, style, Orientation.Vertical)
@@ -115,29 +115,31 @@ public sealed class YuaiRootView : UserControl
     private static TextBlock CreateTextBlock(
         string text,
         Dictionary<string, string> style,
-        double defaultSize,
-        bool defaultBold,
         bool isCode
     )
     {
-        var tb = new TextBlock
+        var tb = new TextBlock { Text = text };
+        if (ParsePx(style.GetValueOrDefault("font-size")) is double fs)
         {
-            Text = text,
-            FontSize = ParsePx(style.GetValueOrDefault("font-size")) ?? defaultSize,
-            TextWrapping = style.GetValueOrDefault("white-space") == "nowrap"
-                ? TextWrapping.NoWrap
-                : TextWrapping.Wrap,
-        };
+            tb.FontSize = fs;
+        }
+        if (style.GetValueOrDefault("white-space") is string ws)
+        {
+            tb.TextWrapping = ws == "nowrap" ? TextWrapping.NoWrap : TextWrapping.Wrap;
+        }
         var fw = style.GetValueOrDefault("font-weight")?.ToLowerInvariant();
-        tb.FontWeight = fw switch
+        if (fw != null)
         {
-            "bold" or "700" => FontWeights.Bold,
-            "600" or "semibold" => FontWeights.SemiBold,
-            "500" or "medium" => FontWeights.Medium,
-            "300" or "light" => FontWeights.Light,
-            "normal" or "400" => FontWeights.Normal,
-            _ => defaultBold ? FontWeights.SemiBold : FontWeights.Normal,
-        };
+            tb.FontWeight = fw switch
+            {
+                "bold" or "700" => FontWeights.Bold,
+                "600" or "semibold" => FontWeights.SemiBold,
+                "500" or "medium" => FontWeights.Medium,
+                "300" or "light" => FontWeights.Light,
+                "normal" or "400" => FontWeights.Normal,
+                _ => tb.FontWeight,
+            };
+        }
         if (style.GetValueOrDefault("font-style")?.Equals("italic", StringComparison.OrdinalIgnoreCase) == true)
         {
             tb.FontStyle = FontStyle.Italic;
@@ -160,13 +162,17 @@ public sealed class YuaiRootView : UserControl
             tb.LineHeight = lh;
             tb.LineStackingStrategy = LineStackingStrategy.BlockLineHeight;
         }
-        tb.TextAlignment = style.GetValueOrDefault("text-align")?.ToLowerInvariant() switch
+        if (style.GetValueOrDefault("text-align")?.ToLowerInvariant() is string ta)
         {
-            "center" => TextAlignment.Center,
-            "right" or "end" => TextAlignment.Right,
-            "justify" => TextAlignment.Justify,
-            _ => TextAlignment.Left,
-        };
+            tb.TextAlignment = ta switch
+            {
+                "center" => TextAlignment.Center,
+                "right" or "end" => TextAlignment.Right,
+                "justify" => TextAlignment.Justify,
+                "left" or "start" => TextAlignment.Left,
+                _ => tb.TextAlignment,
+            };
+        }
         var dec = style.GetValueOrDefault("text-decoration")?.ToLowerInvariant() ?? "";
         if (dec.Contains("underline")) tb.TextDecorations |= TextDecorations.Underline;
         if (dec.Contains("line-through")) tb.TextDecorations |= TextDecorations.Strikethrough;
@@ -228,19 +234,13 @@ public sealed class YuaiRootView : UserControl
 
     private FrameworkElement CreateItem(TreeSnapshot snapshot, YuaiNode node, Dictionary<string, string> style)
     {
-        var border = new Border
-        {
-            CornerRadius = new CornerRadius(ParsePx(style.GetValueOrDefault("corner-radius") ?? style.GetValueOrDefault("border-radius")) ?? 8),
-            Padding = new Thickness(12, 8, 12, 8),
-            Background = ParseBrush(style.GetValueOrDefault("background")) ?? new SolidColorBrush(Color.FromArgb(20, 128, 128, 128)),
-            Child = CreatePanel(snapshot, node, style, Orientation.Horizontal)
-        };
+        var panel = CreatePanel(snapshot, node, style, Orientation.Horizontal);
         if (node.HasEvent("click"))
         {
             var id = node.Id;
-            border.Tapped += (_, _) => _host.SendUserEvent(id, "click");
+            panel.Tapped += (_, _) => _host.SendUserEvent(id, "click");
         }
-        return border;
+        return panel;
     }
 
     private StackPanel CreatePanel(
@@ -253,7 +253,7 @@ public sealed class YuaiRootView : UserControl
         var panel = new StackPanel
         {
             Orientation = orientation,
-            Spacing = ParsePx(style.GetValueOrDefault("gap")) ?? 8
+            Spacing = ParsePx(style.GetValueOrDefault("gap")) ?? 0
         };
         foreach (var child in node.Children)
         {
