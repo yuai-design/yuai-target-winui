@@ -3,6 +3,7 @@
 
 port winui {
   form: desktop
+  default_version: 1.5
   capabilities: [hover, pointer, rich_layout, mica, acrylic, native_tooltips, keybindings, fluent]
   protocols: [a11y, tooltip, focus, shortcuts]
 
