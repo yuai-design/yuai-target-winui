@@ -1,6 +1,6 @@
 {
   "version": 13,
-  "entry": "std::Box",
+  "entry": "generic::Box",
   "targets": [],
   "requires": {
     "tags": [
@@ -32152,7 +32152,7 @@
   "sources": [],
   "components": [
     {
-      "name": "std::Box",
+      "name": "generic::Box",
       "properties": [],
       "states": [],
       "derived": [],
@@ -32179,7 +32179,7 @@
       ]
     },
     {
-      "name": "std::Column",
+      "name": "generic::Column",
       "properties": [
         {
           "name": "spacing",
@@ -32243,7 +32243,7 @@
       ]
     },
     {
-      "name": "std::Row",
+      "name": "generic::Row",
       "properties": [
         {
           "name": "spacing",
@@ -32307,7 +32307,7 @@
       ]
     },
     {
-      "name": "std::Text",
+      "name": "generic::Text",
       "properties": [
         {
           "name": "text",
@@ -32359,7 +32359,7 @@
       ]
     },
     {
-      "name": "std::Heading",
+      "name": "generic::Heading",
       "properties": [
         {
           "name": "level",
@@ -32449,7 +32449,7 @@
       ]
     },
     {
-      "name": "std::Button",
+      "name": "generic::Button",
       "properties": [
         {
           "name": "disabled",
@@ -32522,7 +32522,7 @@
       ]
     },
     {
-      "name": "std::Image",
+      "name": "generic::Image",
       "properties": [
         {
           "name": "src",
@@ -32583,7 +32583,7 @@
       ]
     },
     {
-      "name": "std::ScrollView",
+      "name": "generic::ScrollView",
       "properties": [],
       "states": [],
       "derived": [],
@@ -32610,7 +32610,7 @@
       ]
     },
     {
-      "name": "std::Dialog",
+      "name": "generic::Dialog",
       "properties": [
         {
           "name": "title",

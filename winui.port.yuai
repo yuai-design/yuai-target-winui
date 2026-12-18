@@ -1,5 +1,5 @@
 // WinUI 3 (`Microsoft.UI.Xaml.Controls`) universal direct-binding target manifest
-// and portable `module std` adapter for Yuai.
+// and portable `module generic` adapter for Yuai.
 
 port winui {
   form: desktop
@@ -1330,7 +1330,7 @@ port winui {
   }
 }
 
-module std {
+module generic {
   component Box {
     fun render {
       <winui::Border>
